@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    ```
+    <title>Aurora | Flea Market</title>
+
+    <style>
+        :root {
+            --primary-color: #6C5CE7;
+            --secondary-color: #A8A4FF;
+            --accent-color: #00C2CB;
+
+            --bg-color: #0d0f13;
+            --panel-color: #15181e;
+            --panel-light: #1c2027;
+
+            --border-color: #2c3038;
+            --border-light: #393e48;
+
+            --text-color: #e8e9ed;
+            --text-secondary: #8d929d;
+            --text-dark: #5e636d;
+
+            --success-color: #58c985;
+            --warning-color: #d8aa55;
+            --danger-color: #d65c68;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family:
+                "Segoe UI",
+                "Microsoft YaHei",
+                Arial,
+                sans-serif;
+
+            background: var(--bg-color);
+            color: var(--text-color);
+
+            min-height: 100vh;
+
+            overflow-x: hidden;
+        }
+
+        /* ==========================
+       背景
+    ========================== */
+
+        body::before {
+            content: "";
+
+            position: fixed;
+
+            inset: 0;
+
+            pointer-events: none;
+
+            background:
+                radial-gradient(circle at 15% 25%,
+                    rgba(108, 92, 231, 0.10),
+                    transparent 30%),
+                radial-gradient(circle at 85% 70%,
+                    rgba(0, 194, 203, 0.07),
+                    transparent 28%);
+
+            z-index: -3;
+        }
+
+        /* 军事工业网格 */
+
+        body::after {
+            content: "";
+
+            position: fixed;
+
+            inset: 0;
+
+            pointer-events: none;
+
+            opacity: 0.16;
+
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px,
+                    transparent 1px),
+                linear-gradient(90deg,
+                    rgba(255, 255, 255, 0.025) 1px,
+                    transparent 1px);
+
+            background-size: 40px 40px;
+
+            z-index: -2;
+        }
+
+        /* ==========================
+       顶部导航栏
+    ========================== */
+
+        .navbar {
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 72px;
+
+            padding: 0 5%;
+
+            display: flex;
+            align-items: center;
+
+            background:
+                rgba(13, 15, 19, 0.92);
+
+            border-bottom: 1px solid var(--border-color);
+
+            backdrop-filter: blur(14px);
+
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+        .logo-mark {
+            width: 38px;
+            height: 38px;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            border-radius: 6px;
+
+            color: white;
+
+            font-size: 17px;
+            font-weight: 800;
+
+            background:
+                linear-gradient(135deg,
+                    var(--primary-color),
+                    var(--accent-color));
+
+            box-shadow:
+                0 0 18px rgba(108, 92, 231, 0.22);
+        }
+
+        .logo h1 {
+            font-size: 19px;
+
+            letter-spacing: 2px;
+
+            font-weight: 700;
+
+            background:
+                linear-gradient(90deg,
+                    var(--secondary-color),
+                    var(--accent-color));
+
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-center {
+            position: absolute;
+
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 35px;
+        }
+
+        .nav-center a {
+            position: relative;
+
+            color: var(--text-secondary);
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            transition: 0.2s;
+        }
+
+        .nav-center a:hover {
+            color: var(--text-color);
+        }
+
+        .nav-center a::after {
+            content: "";
+
+            position: absolute;
+
+            left: 50%;
+            bottom: -8px;
+
+            width: 0;
+            height: 2px;
+
+            transform: translateX(-50%);
+
+            background:
+                linear-gradient(90deg,
+                    var(--primary-color),
+                    var(--accent-color));
+
+            transition: width 0.2s;
+        }
+
+        .nav-center a:hover::after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            margin-left: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 9px 20px;
+
+            border-radius: 4px;
+
+            text-decoration: none;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: all 0.2s;
+
+            border: 1px solid transparent;
+        }
+
+        .btn-outline {
+            color: var(--secondary-color);
+
+            background: transparent;
+
+            border-color:
+                rgba(108, 92, 231, 0.65);
+        }
+
+        .btn-outline:hover {
+            background:
+                rgba(108, 92, 231, 0.12);
+
+            border-color:
+                var(--primary-color);
+        }
+
+        .btn-solid {
+            color: white;
+
+            background:
+                linear-gradient(135deg,
+                    var(--primary-color),
+                    #5849c5);
+
+            box-shadow:
+                0 4px 15px rgba(108, 92, 231, 0.20);
+        }
+
+        .btn-solid:hover {
+            transform: translateY(-1px);
+
+            box-shadow:
+                0 7px 22px rgba(108, 92, 231, 0.35);
+        }
+
+        /* ==========================
+       Hero
+    ========================== */
+
+        .hero {
+            min-height: 760px;
+
+            padding:
+                145px 6% 90px;
+
+            display: flex;
+
+            align-items: center;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .hero-content {
+            width: 55%;
+
+            max-width: 780px;
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+        .system-label {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding: 7px 12px;
+
+            margin-bottom: 22px;
+
+            color: var(--accent-color);
+
+            font-size: 10px;
+
+            letter-spacing: 2px;
+
+            border: 1px solid rgba(0, 194, 203, 0.25);
+
+            background:
+                rgba(0, 194, 203, 0.04);
+        }
+
+        .system-dot {
+            width: 6px;
+            height: 6px;
+
+            border-radius: 50%;
+
+            background: var(--success-color);
+
+            box-shadow:
+                0 0 8px rgba(88, 201, 133, 0.8);
+        }
+
+        .hero h2 {
+            font-size: clamp(45px, 5vw, 76px);
+
+            line-height: 1.02;
+
+            letter-spacing: -2px;
+
+            margin-bottom: 25px;
+
+            font-weight: 800;
+        }
+
+        .hero h2 span {
+            display: block;
+
+            background:
+                linear-gradient(90deg,
+                    var(--primary-color),
+                    var(--accent-color));
+
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-description {
+            max-width: 650px;
+
+            color: var(--text-secondary);
+
+            font-size: 16px;
+
+            line-height: 1.8;
+
+            margin-bottom: 34px;
+        }
+
+        .hero-buttons {
+            display: flex;
+
+            gap: 12px;
+
+            margin-bottom: 55px;
+        }
+
+        .hero-button {
+            padding:
+                13px 28px;
+        }
+
+        /* ==========================
+       市场状态
+    ========================== */
+
+        .market-status {
+            display: flex;
+
+            gap: 35px;
+
+            padding-top: 25px;
+
+            border-top:
+                1px solid var(--border-color);
+
+            max-width: 700px;
+        }
+
+        .status-item {
+            min-width: 130px;
+        }
+
+        .status-label {
+            color: var(--text-dark);
+
+            font-size: 9px;
+
+            letter-spacing: 1.5px;
+
+            margin-bottom: 7px;
+        }
+
+        .status-value {
+            color: var(--text-color);
+
+            font-size: 17px;
+
+            font-weight: 700;
+        }
+
+        .status-online {
+            color: var(--success-color);
+        }
+
+        /* ==========================
+       Hero 右侧交易终端
+    ========================== */
+
+        .terminal {
+            position: absolute;
+
+            right: 6%;
+
+            top: 150px;
+
+            width: 430px;
+
+            background:
+                rgba(21, 24, 30, 0.92);
+
+            border:
+                1px solid var(--border-color);
+
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.45);
+
+            transform:
+                perspective(1000px) rotateY(-7deg) rotateX(2deg);
+
+            z-index: 1;
+        }
+
+        .terminal-header {
+            height: 45px;
+
+            padding: 0 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            border-bottom:
+                1px solid var(--border-color);
+
+            background:
+                rgba(255, 255, 255, 0.015);
+        }
+
+        .terminal-title {
+            color: var(--text-secondary);
+
+            font-size: 10px;
+
+            letter-spacing: 1.5px;
+        }
+
+        .terminal-controls {
+            display: flex;
+
+            gap: 5px;
+        }
+
+        .terminal-controls span {
+            width: 6px;
+            height: 6px;
+
+            border-radius: 50%;
+
+            background: var(--border-light);
+        }
+
+        .terminal-body {
+            padding: 18px;
+        }
+
+        .terminal-search {
+            height: 38px;
+
+            display: flex;
+
+            align-items: center;
+
+            padding: 0 12px;
+
+            color: var(--text-dark);
+
+            font-size: 11px;
+
+            background: #101217;
+
+            border:
+                1px solid var(--border-color);
+
+            margin-bottom: 15px;
+        }
+
+        .terminal-row {
+            display: grid;
+
+            grid-template-columns:
+                1.7fr 1fr 1fr;
+
+            align-items: center;
+
+            padding: 13px 8px;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.045);
+
+            font-size: 11px;
+        }
+
+        .terminal-row.header {
+            color: var(--text-dark);
+
+            font-size: 9px;
+
+            letter-spacing: 1px;
+        }
+
+        .terminal-item {
+            color: var(--text-color);
+
+            font-weight: 600;
+        }
+
+        .terminal-price {
+            color: var(--warning-color);
+
+            text-align: right;
+        }
+
+        .terminal-stock {
+            color: var(--text-secondary);
+
+            text-align: right;
+        }
+
+        .terminal-footer {
+            padding: 13px 18px;
+
+            color: var(--text-dark);
+
+            font-size: 9px;
+
+            letter-spacing: 1px;
+
+            border-top:
+                1px solid var(--border-color);
+        }
+
+        /* ==========================
+       Hero 装饰
+    ========================== */
+
+        .decor-line {
+            position: absolute;
+
+            height: 1px;
+
+            background:
+                linear-gradient(90deg,
+                    transparent,
+                    var(--primary-color),
+                    transparent);
+
+            opacity: 0.35;
+        }
+
+        .decor-line.one {
+            width: 500px;
+
+            right: 0;
+
+            top: 250px;
+        }
+
+        .decor-line.two {
+            width: 300px;
+
+            right: 130px;
+
+            bottom: 150px;
+
+            background:
+                linear-gradient(90deg,
+                    transparent,
+                    var(--accent-color),
+                    transparent);
+        }
+
+        /* ==========================
+       功能区域
+    ========================== */
+
+        .features-section {
+            padding:
+                80px 6% 100px;
+
+            border-top:
+                1px solid var(--border-color);
+
+            background:
+                rgba(255, 255, 255, 0.012);
+        }
+
+        .section-heading {
+            margin-bottom: 35px;
+        }
+
+        .section-heading small {
+            color: var(--accent-color);
+
+            font-size: 9px;
+
+            letter-spacing: 2px;
+        }
+
+        .section-heading h3 {
+            margin-top: 9px;
+
+            font-size: 28px;
+        }
+
+        .section-heading p {
+            margin-top: 8px;
+
+            color: var(--text-secondary);
+
+            font-size: 13px;
+        }
+
+        .features {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 14px;
+        }
+
+        .feature-card {
+            position: relative;
+
+            padding: 27px;
+
+            min-height: 190px;
+
+            background:
+                linear-gradient(135deg,
+                    rgba(255, 255, 255, 0.025),
+                    rgba(255, 255, 255, 0.008));
+
+            border:
+                1px solid var(--border-color);
+
+            transition: 0.25s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+
+            border-color:
+                rgba(108, 92, 231, 0.45);
+
+            background:
+                rgba(108, 92, 231, 0.045);
+        }
+
+        .feature-number {
+            position: absolute;
+
+            top: 15px;
+            right: 17px;
+
+            color: var(--text-dark);
+
+            font-size: 10px;
+
+            letter-spacing: 1px;
+        }
+
+        .feature-icon {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            margin-bottom: 18px;
+
+            color: var(--secondary-color);
+
+            background:
+                rgba(108, 92, 231, 0.10);
+
+            border:
+                1px solid rgba(108, 92, 231, 0.20);
+
+            font-size: 18px;
+        }
+
+        .feature-card h3 {
+            font-size: 16px;
+
+            margin-bottom: 9px;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+
+            font-size: 12px;
+
+            line-height: 1.7;
+        }
+
+        /* ==========================
+       CTA
+    ========================== */
+
+        .cta {
+            padding:
+                85px 6%;
+
+            text-align: center;
+
+            border-top:
+                1px solid var(--border-color);
+        }
+
+        .cta-label {
+            color: var(--accent-color);
+
+            font-size: 9px;
+
+            letter-spacing: 2px;
+        }
+
+        .cta h3 {
+            font-size: 34px;
+
+            margin:
+                12px 0 10px;
+        }
+
+        .cta p {
+            color: var(--text-secondary);
+
+            font-size: 13px;
+
+            margin-bottom: 25px;
+        }
+
+        /* ==========================
+       Footer
+    ========================== */
+
+        footer {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding:
+                20px 6%;
+
+            color: var(--text-dark);
+
+            font-size: 10px;
+
+            letter-spacing: 0.5px;
+
+            border-top:
+                1px solid var(--border-color);
+        }
+
+        .footer-status {
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+        }
+
+        /* ==========================
+       动画
+    ========================== */
+
+        .fade-in {
+            opacity: 0;
+
+            transform:
+                translateY(18px);
+
+            animation:
+                fadeIn 0.7s ease forwards;
+        }
+
+        .delay-1 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.3s;
+        }
+
+        .delay-4 {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+        }
+
+        .floating {
+            animation:
+                floating 6s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% {
+                transform:
+                    perspective(1000px) rotateY(-7deg) translateY(0);
+            }
+
+            50% {
+                transform:
+                    perspective(1000px) rotateY(-7deg) translateY(-8px);
+            }
+
+            100% {
+                transform:
+                    perspective(1000px) rotateY(-7deg) translateY(0);
+            }
+        }
+
+        /* ==========================
+       响应式
+    ========================== */
+
+        @media (max-width: 1100px) {
+
+            .terminal {
+                width: 370px;
+
+                right: 3%;
+            }
+
+            .hero-content {
+                width: 60%;
+            }
+
+            .hero h2 {
+                font-size: 52px;
+            }
+        }
+
+        @media (max-width: 850px) {
+
+            .nav-center {
+                display: none;
+            }
+
+            .hero {
+                min-height: auto;
+
+                padding-top: 125px;
+            }
+
+            .hero-content {
+                width: 100%;
+
+                max-width: none;
+            }
+
+            .terminal {
+                position: relative;
+
+                top: auto;
+                right: auto;
+
+                width: 100%;
+
+                max-width: 600px;
+
+                margin:
+                    60px auto 0;
+
+                transform: none;
+            }
+
+            .hero {
+                flex-direction: column;
+
+                align-items: stretch;
+            }
+
+            .floating {
+                animation: none;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .market-status {
+                gap: 20px;
+
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 550px) {
+
+            .navbar {
+                padding: 0 15px;
+            }
+
+            .logo h1 {
+                font-size: 16px;
+            }
+
+            .auth-buttons .btn {
+                padding:
+                    8px 11px;
+            }
+
+            .hero {
+                padding:
+                    115px 20px 60px;
+            }
+
+            .hero h2 {
+                font-size: 42px;
+
+                letter-spacing: -1px;
+            }
+
+            .hero-description {
+                font-size: 14px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-button {
+                width: 100%;
+            }
+
+            .terminal {
+                margin-top: 40px;
+            }
+
+            .features-section,
+            .cta {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            footer {
+                flex-direction: column;
+
+                gap: 10px;
+
+                align-items: flex-start;
+            }
+        }
+    </style>
+    ```
+
+</head>
+
+<body>
+
+    ```
+    <!-- ==================================
+     NAVBAR
+================================== -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <div class="logo-mark">
+                A
+            </div>
+
+            <h1>
+                AURORA
+            </h1>
+
+        </div>
+
+
+        <div class="nav-center">
+
+            <a href="#market">
+                市场
+            </a>
+
+            <a href="#features">
+                功能
+            </a>
+
+            <a href="#about">
+                关于平台
+            </a>
+
+        </div>
+
+
+        <div class="auth-buttons">
+
+            <a href="/login.html" class="btn btn-outline">
+                登录
+            </a>
+
+            <a href="/register.html" class="btn btn-solid">
+                创建账号
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ==================================
+     HERO
+================================== -->
+
+    <main>
+
+        <section class="hero" id="market">
+
+            <div class="hero-content">
+
+                <div class="system-label fade-in">
+
+                    <span class="system-dot"></span>
+
+                    AURORA FLEA MARKET
+                    · SYSTEM ONLINE
+
+                </div>
+
+
+                <h2 class="fade-in delay-1">
+
+                    战术装备
+                    <span>
+                        自由交易市场
+                    </span>
+
+                </h2>
+
+
+                <p class="hero-description
+                       fade-in
+                       delay-2">
+
+                    Aurora 是一个面向玩家的开放式跳蚤市场。
+                    在这里自由买卖武器、弹药、防具、医疗用品以及各种稀有物资。
+                    搜索市场价格，出售你的战利品，建立属于自己的装备库。
+
+                </p>
+
+
+                <div class="hero-buttons
+                       fade-in
+                       delay-3">
+
+                    <a href="/login" class="btn btn-solid hero-button">
+
+                        进入市场
+
+                    </a>
+
+                    <a href="/register" class="btn btn-outline hero-button">
+
+                        创建交易账号
+
+                    </a>
+
+                </div>
+
+
+                <!-- 市场实时状态 -->
+
+                <div class="market-status
+                       fade-in
+                       delay-4">
+
+                    <div class="status-item">
+
+                        <div class="status-label">
+                            MARKET STATUS
+                        </div>
+
+                        <div class="status-value
+                               status-online">
+
+                            ONLINE
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="status-item">
+
+                        <div class="status-label">
+                            ACTIVE ITEMS
+                        </div>
+
+                        <div class="status-value">
+                            12,842
+                        </div>
+
+                    </div>
+
+
+                    <div class="status-item">
+
+                        <div class="status-label">
+                            ONLINE PLAYERS
+                        </div>
+
+                        <div class="status-value">
+                            2,481
+                        </div>
+
+                    </div>
+
+
+                    <div class="status-item">
+
+                        <div class="status-label">
+                            24H TRADES
+                        </div>
+
+                        <div class="status-value">
+                            86,421
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================
+             模拟市场终端
+        ================================== -->
+
+            <div class="terminal
+                   floating
+                   fade-in
+                   delay-3">
+
+                <div class="terminal-header">
+
+                    <span class="terminal-title">
+                        MARKET TERMINAL / LIVE
+                    </span>
+
+                    <div class="terminal-controls">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="terminal-body">
+
+                    <div class="terminal-search">
+                        SEARCH MARKET ITEMS...
+                    </div>
+
+
+                    <div class="terminal-row header">
+
+                        <span>
+                            ITEM
+                        </span>
+
+                        <span>
+                            PRICE
+                        </span>
+
+                        <span>
+                            STOCK
+                        </span>
+
+                    </div>
+
+
+                    <div class="terminal-row">
+
+                        <span class="terminal-item">
+                            AK-74N
+                        </span>
+
+                        <span class="terminal-price">
+                            ₽ 48,500
+                        </span>
+
+                        <span class="terminal-stock">
+                            17
+                        </span>
+
+                    </div>
+
+
+                    <div class="terminal-row">
+
+                        <span class="terminal-item">
+                            6B13 防弹衣
+                        </span>
+
+                        <span class="terminal-price">
+                            ₽ 72,800
+                        </span>
+
+                        <span class="terminal-stock">
+                            8
+                        </span>
+
+                    </div>
+
+
+                    <div class="terminal-row">
+
+                        <span class="terminal-item">
+                            IFAK 医疗包
+                        </span>
+
+                        <span class="terminal-price">
+                            ₽ 11,200
+                        </span>
+
+                        <span class="terminal-stock">
+                            37
+                        </span>
+
+                    </div>
+
+
+                    <div class="terminal-row">
+
+                        <span class="terminal-item">
+                            5.45×39mm
+                        </span>
+
+                        <span class="terminal-price">
+                            ₽ 320
+                        </span>
+
+                        <span class="terminal-stock">
+                            1,240
+                        </span>
+
+                    </div>
+
+
+                    <div class="terminal-row">
+
+                        <span class="terminal-item">
+                            Tactical Backpack
+                        </span>
+
+                        <span class="terminal-price">
+                            ₽ 38,900
+                        </span>
+
+                        <span class="terminal-stock">
+                            24
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="terminal-footer">
+                    MARKET DATA · UPDATED IN REAL TIME
+                </div>
+
+            </div>
+
+
+            <div class="decor-line one"></div>
+            <div class="decor-line two"></div>
+
+        </section>
+
+
+        <!-- ==================================
+         FEATURES
+    ================================== -->
+
+        <section class="features-section" id="features">
+
+            <div class="section-heading">
+
+                <small>
+                    AURORA MARKET SYSTEM
+                </small>
+
+                <h3>
+                    为交易而生
+                </h3>
+
+                <p>
+                    从搜索商品到完成交易，整个市场由后端服务统一处理。
+                </p>
+
+            </div>
+
+
+            <div class="features">
+
+
+                <div class="feature-card">
+
+                    <span class="feature-number">
+                        01
+                    </span>
+
+                    <div class="feature-icon">
+                        ⌕
+                    </div>
+
+                    <h3>
+                        实时市场搜索
+                    </h3>
+
+                    <p>
+                        快速搜索市场中的武器、装备、弹药和各种物资，
+                        根据价格、分类以及库存进行筛选。
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <span class="feature-number">
+                        02
+                    </span>
+
+                    <div class="feature-icon">
+                        ₽
+                    </div>
+
+                    <h3>
+                        玩家自由交易
+                    </h3>
+
+                    <p>
+                        玩家可以自由上架物品、设置价格并出售自己的战利品，
+                        形成开放式的玩家交易市场。
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <span class="feature-number">
+                        03
+                    </span>
+
+                    <div class="feature-icon">
+                        ◈
+                    </div>
+
+                    <h3>
+                        安全交易系统
+                    </h3>
+
+                    <p>
+                        订单、库存和账户数据由后端服务统一管理，
+                        保证交易过程中的数据一致性与可靠性。
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================
+         CTA
+    ================================== -->
+
+        <section class="cta" id="about">
+
+            <div class="cta-label">
+                ENTER THE MARKET
+            </div>
+
+            <h3>
+                准备好出售你的战利品了吗？
+            </h3>
+
+            <p>
+                登录 Aurora，开始探索玩家之间的自由交易市场。
+            </p>
+
+            <a href="/login" class="btn btn-solid">
+
+                进入 Aurora Flea Market
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==================================
+     FOOTER
+================================== -->
+
+    <footer>
+
+        <div>
+            AURORA FLEA MARKET © 2026
+        </div>
+
+        <div class="footer-status">
+
+            <span class="system-dot">
+            </span>
+
+            MARKET SYSTEM ONLINE
+
+        </div>
+
+    </footer>
+
+
+    <!-- ==================================
+     TOKEN CHECK
+================================== -->
+
+    <script>
+
+        /*
+         * 页面加载时检查 token
+         *
+         * 如果用户已经登录：
+         *
+         *     /
+         *      ↓
+         *     /check_token
+         *      ↓
+         *     /mainpage
+         *
+         * 如果没有 token：
+         *
+         *     /
+         *      ↓
+         *     停留在当前首页
+         */
+
+        window.onload = function () {
+
+            const token = getCookie("token");
+
+            if (token) {
+
+                console.log(
+                    "Token found, checking validity..."
+                );
+
+                checkTokenValidity(token);
+
+            } else {
+
+                console.log(
+                    "No token found, please login or register."
+                );
+
+            }
+        };
+
+
+        /*
+         * 获取 Cookie
+         */
+
+        function getCookie(name) {
+
+            const value =
+                `; ${document.cookie}`;
+
+            const parts =
+                value.split(`; ${name}=`);
+
+            if (parts.length === 2) {
+
+                return parts
+                    .pop()
+                    .split(";")
+                    .shift();
+
+            }
+
+            return null;
+        }
+
+
+        /*
+         * 检查 Token
+         */
+
+        function checkTokenValidity(token) {
+
+            console.log(
+                "Checking token validity..."
+            );
+
+            fetch("/check_token", {
+
+                method: "GET",
+
+                credentials: "include",
+
+                headers: {
+                    "Content-Type":
+                        "application/json"
+                }
+
+            })
+
+                .then(response => {
+
+                    console.log(
+                        "Response status:",
+                        response.status
+                    );
+
+                    return response.json();
+
+                })
+
+                .then(data => {
+
+                    console.log(
+                        "Token validity check response:",
+                        data
+                    );
+
+                    if (data.success) {
+
+                        window.location.href =
+                            "/mainpage";
+
+                    } else {
+
+                        console.log(
+                            "Token is invalid."
+                        );
+
+                    }
+
+                })
+
+                .catch(error => {
+
+                    console.error(
+                        "Error checking token:",
+                        error
+                    );
+
+                });
+
+        }
+
+
+        /*
+         * 搜索按钮
+         *
+         * 目前首页只是展示市场终端。
+         * 真正进入市场后，可以把搜索请求
+         * 接到 Gateway / Market Service。
+         */
+
+        function searchMarket() {
+
+            const input =
+                document.getElementById(
+                    "marketSearch"
+                );
+
+            if (!input) {
+                return;
+            }
+
+            console.log(
+                "Search:",
+                input.value
+            );
+        }
+
+    </script>
+    ```
+
+</body>
+
+</html>
