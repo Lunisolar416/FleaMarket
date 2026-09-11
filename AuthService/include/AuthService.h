@@ -1,0 +1,43 @@
+#ifndef USER_SERVICE_H_
+#define USER_SERVICE_H_
+#include "../include/AuthRepository.h"
+#include <drogon/orm/DbClient.h>
+#include <string>
+
+enum class RegisterResult
+{
+    Success,
+    UsernameExists,
+    EmailExists,
+    InvalidUsername,
+    InvalidEmail,
+    InvalidPassword,
+    DatabaseError
+};
+
+enum class LoginResult
+{
+    Success,
+    InvalidCredentials,
+    UserNotFound,
+    DatabaseError
+};
+
+class AuthService
+{
+  public:
+    typedef std::shared_ptr<AuthService> ptr;
+
+    explicit AuthService(const drogon::orm::DbClientPtr& dbclient);
+
+    const char* getRegisterMessage(RegisterResult result);
+    RegisterResult registerUser(const std::string& username, const std::string& email,
+                                const std::string& password, const std::string& nickname);
+    const char* getLoginMessage(LoginResult result);
+    LoginResult loginUser(const std::string& username, const std::string& password);
+
+  private:
+    AuthRepository m_userRepository;
+};
+
+#endif

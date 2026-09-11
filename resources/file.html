@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文件管理 - Aurora</title>
+    <style>
+        :root {
+            --primary-color: #6C5CE7;
+            --secondary-color: #A8A4FF;
+            --accent-color: #00C2CB;
+            --dark-color: #2D3436;
+            --light-color: #F5F6FA;
+            --error-color: #e74c3c;
+            --success-color: #2ecc71;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: var(--dark-color);
+            min-height: 100vh;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* 主要内容 */
+        .dashboard {
+            padding: 8rem 5% 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .header-section h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 文件管理区域 */
+        .file-manager {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb-item {
+            display: flex;
+            align-items: center;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        .breadcrumb-item:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb-separator {
+            margin: 0 0.5rem;
+            color: #999;
+        }
+
+        .file-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .file-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .file-table th {
+            text-align: left;
+            padding: 1rem;
+            background-color: #f8f9fa;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .file-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .file-row:hover {
+            background-color: #f8f9fa;
+        }
+
+        .file-icon {
+            margin-right: 0.8rem;
+            color: var(--primary-color);
+        }
+
+        .folder-icon {
+            color: var(--accent-color);
+        }
+
+        .file-name {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .file-actions-cell {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .file-action-btn {
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .file-action-btn:hover {
+            color: var(--primary-color);
+        }
+
+        /* 上传区域 */
+        .upload-area {
+            border: 2px dashed #ddd;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            transition: all 0.3s;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(108, 92, 231, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .upload-text {
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+
+        /* 模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        /* 按钮样式 */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(108, 92, 231, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f1f1f1;
+            color: var(--dark-color);
+        }
+
+        .btn-secondary:hover {
+            background: #e1e1e1;
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, #ff4757, #e84118);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 71, 87, 0.4);
+        }
+
+        /* 动画 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .dashboard {
+                padding: 6rem 1.5rem 2rem;
+            }
+            
+            .header-section {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .file-actions {
+                flex-wrap: wrap;
+            }
+            
+            .file-table th, 
+            .file-table td {
+                padding: 0.8rem 0.5rem;
+            }
+            
+            .file-size, 
+            .file-date {
+                display: none;
+            }
+            
+            .navbar {
+                padding: 1rem;
+            }
+        }
+    </style>
+    <link rel="icon" href="/static/favicon.ico" type="image/x-icon" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-meteor" style="font-size: 1.8rem; color: var(--primary-color);"></i>
+            <h1>Aurora</h1>
+        </div>
+        
+        <div class="user-info">
+            <div class="user-avatar" id="user-avatar">U</div>
+            <button class="btn btn-danger" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> 退出登录
+            </button>
+        </div>
+    </nav>
+
+    <!-- 文件管理内容 -->
+    <div class="dashboard">
+        <section class="header-section">
+            <h1>文件管理</h1>
+            <div class="file-actions">
+                <button class="btn btn-primary" onclick="showCreateFolderModal()">
+                    <i class="fas fa-folder-plus"></i> 新建文件夹
+                </button>
+                <button class="btn btn-secondary" onclick="refreshFileList()">
+                    <i class="fas fa-sync-alt"></i> 刷新
+                </button>
+            </div>
+        </section>
+        
+        <div class="file-manager">
+            <div class="breadcrumb" id="breadcrumb">
+                <div class="breadcrumb-item" onclick="navigateTo('/')">
+                    <i class="fas fa-home"></i> 根目录
+                </div>
+            </div>
+            
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <p class="upload-text">拖放文件到此处上传，或点击选择文件</p>
+                <input type="file" id="fileInput" style="display: none;" multiple>
+                <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                    <i class="fas fa-upload"></i> 选择文件
+                </button>
+            </div>
+            
+            <table class="file-table">
+                <thead>
+                    <tr>
+                        <th>名称</th>
+                        <th>大小</th>
+                        <th>修改日期</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="fileTableBody">
+                    <!-- 文件列表将通过JavaScript动态加载 -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 创建文件夹模态框 -->
+    <div class="modal" id="createFolderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">新建文件夹</h3>
+                <button class="close-btn" onclick="hideCreateFolderModal()">&times;</button>
+            </div>
+            <form id="createFolderForm">
+                <div class="form-group">
+                    <label for="folderName" class="form-label">文件夹名称</label>
+                    <input type="text" id="folderName" class="form-input" placeholder="输入文件夹名称" required>
+                </div>
+                <div class="form-group" style="display: flex; justify-content: flex-end; gap: 1rem;">
+                    <button type="button" class="btn btn-secondary" onclick="hideCreateFolderModal()">取消</button>
+                    <button type="submit" class="btn btn-primary">创建</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 删除确认模态框 -->
+    <div class="modal" id="deleteConfirmModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">确认删除</h3>
+                <button class="close-btn" onclick="hideDeleteConfirmModal()">&times;</button>
+            </div>
+            <p style="margin-bottom: 1.5rem;">您确定要删除 "<span id="deleteItemName"></span>" 吗？此操作无法撤销。</p>
+            <div style="display: flex; justify-content: flex-end; gap: 1rem;">
+                <button type="button" class="btn btn-secondary" onclick="hideDeleteConfirmModal()">取消</button>
+                <button type="button" class="btn btn-danger" onclick="confirmDelete()">删除</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局变量
+        let currentFolderId = null; // 当前所在文件夹ID，null表示根目录
+        let breadcrumbData = []; // 面包屑导航数据
+        let selectedItem = null;
+    
+        // 页面加载时初始化
+        window.onload = function() {
+            // 检查token
+            const token = getCookie("token");
+    
+            if (token) {
+                console.log("Token found, checking validity...");
+                checkTokenValidity(token)
+                    .then(() => {
+                        fetchUserInfo();
+                        loadFileList(currentFolderId); // 初始加载根目录
+                        setupUploadArea();
+                    })
+                    .catch(error => {
+                        console.error("Token validation failed:", error);
+                        window.location.href = "/login";
+                    });
+            } else {
+                console.log("No token found, please login or register.");
+                window.location.href = "/login";
+            }
+    
+            document.getElementById('fileInput').addEventListener('change', handleFileSelect);
+            document.getElementById('createFolderForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                createFolder();
+            });
+        };
+    
+        // 获取Cookie
+        function getCookie(name) {
+            const value = `; ${document.cookie}`;
+            const parts = value.split(`; ${name}=`);
+            if (parts.length === 2) return parts.pop().split(';').shift();
+            return null;
+        }
+    
+        // 检查token有效性
+        function checkTokenValidity(token) {
+            console.log("Checking token validity...");
+            
+            return new Promise((resolve, reject) => {
+                fetch("/check_token", {
+                    method: 'GET',
+                    credentials: 'include',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                })
+                .then(response => {
+                    console.log("Response status:", response.status);
+                    if (!response.ok) {
+                        throw new Error('Token validation failed');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log("Token validity check response:", data);
+                    if (data.success) {
+                        resolve();
+                    } else {
+                        reject(new Error('Invalid token'));
+                    }
+                })
+                .catch(error => {
+                    console.error("Error checking token:", error);
+                    reject(error);
+                });
+            });
+        }
+    
+        // 获取用户信息
+        function fetchUserInfo() {
+            fetch("/user_info", {
+                method: 'GET',
+                credentials: 'include',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log("User info response:", data);
+                if (data.success) {
+                    const userAvatar = document.getElementById('user-avatar');
+                    if (data.avatar) {
+                        userAvatar.textContent = data.avatar.charAt(0).toUpperCase();
+                    } else if (data.username) {
+                        userAvatar.textContent = data.username.charAt(0).toUpperCase();
+                    }
+                } else {
+                    console.error('Failed to fetch user info:', data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error fetching user info:', error);
+            });
+        }
+    
+        // 加载文件列表
+        function loadFileList(folderId) {
+            fetch(`/api/files?folder_id=${folderId || ''}`, {
+                method: 'GET',
+                credentials: 'include',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    currentFolderId = folderId;
+                    
+                    // 更新面包屑导航
+                    if (data.breadcrumb) {
+                        breadcrumbData = data.breadcrumb;
+                        updateBreadcrumb();
+                    }
+                     // 如果没有文件，则直接显示空列表
+                    if (data.files.length === 0) {
+                        renderFileList([]);  // 传入空数组，保持文件列表为空
+                    } else {
+                        renderFileList(data.files);
+                    }
+                } else {
+                    alert('加载文件列表失败: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error loading file list:', error);
+                alert('加载文件列表时出错');
+            });
+        }
+    
+        // 更新面包屑导航
+        function updateBreadcrumb() {
+            const breadcrumb = document.getElementById('breadcrumb');
+            breadcrumb.innerHTML = '';
+            
+            // 添加根目录
+            const rootItem = document.createElement('div');
+            rootItem.className = 'breadcrumb-item';
+            rootItem.innerHTML = '<i class="fas fa-home"></i> 根目录';
+            rootItem.onclick = () => navigateTo(null);
+            breadcrumb.appendChild(rootItem);
+            
+            // 如果不是根目录，添加路径各部分
+            if (breadcrumbData && breadcrumbData.length > 0) {
+                breadcrumbData.forEach((item, index) => {
+                    const separator = document.createElement('div');
+                    separator.className = 'breadcrumb-separator';
+                    separator.innerHTML = '<i class="fas fa-chevron-right"></i>';
+                    breadcrumb.appendChild(separator);
+                    
+                    const crumbItem = document.createElement('div');
+                    crumbItem.className = 'breadcrumb-item';
+                    crumbItem.textContent = item.name;
+                    crumbItem.onclick = () => navigateTo(item.id);
+                    breadcrumb.appendChild(crumbItem);
+                });
+            }
+        }
+    
+        // 渲染文件列表
+        function renderFileList(files) {
+            const tbody = document.getElementById('fileTableBody');
+            tbody.innerHTML = '';
+            
+            // 先显示文件夹
+            files.filter(file => file.is_directory).forEach(file => {
+                const row = createFileRow(file);
+                tbody.appendChild(row);
+            });
+            
+            // 再显示文件
+            files.filter(file => !file.is_directory).forEach(file => {
+                const row = createFileRow(file);
+                tbody.appendChild(row);
+            });
+        }
+    
+        // 创建文件行
+        function createFileRow(file) {
+            const row = document.createElement('tr');
+            row.className = 'file-row';
+            
+            // 名称列
+            const nameCell = document.createElement('td');
+            const nameDiv = document.createElement('div');
+            nameDiv.className = 'file-name';
+            
+            const icon = document.createElement('i');
+            icon.className = file.is_directory ? 'fas fa-folder folder-icon' : 'fas fa-file file-icon';
+            
+            const nameSpan = document.createElement('span');
+            nameSpan.textContent = file.file_name;
+            
+            nameDiv.appendChild(icon);
+            nameDiv.appendChild(nameSpan);
+            nameCell.appendChild(nameDiv);
+            
+            // 如果是文件夹，添加点击事件
+            if (file.is_directory) {
+                nameDiv.style.cursor = 'pointer';
+                nameDiv.onclick = () => navigateTo(file.id);
+            }
+            
+            // 大小列
+            const sizeCell = document.createElement('td');
+            sizeCell.textContent = file.is_directory ? '-' : formatFileSize(file.file_size);
+            
+            // 修改日期列
+            const dateCell = document.createElement('td');
+            dateCell.textContent = formatDate(file.update_at);
+            
+            // 操作列
+            const actionsCell = document.createElement('td');
+            actionsCell.className = 'file-actions-cell';
+            
+            if (!file.is_directory && file.is_downloadable) {
+                // 下载按钮
+                const downloadBtn = document.createElement('button');
+                downloadBtn.className = 'file-action-btn';
+                downloadBtn.innerHTML = '<i class="fas fa-download"></i>';
+                downloadBtn.title = '下载';
+                downloadBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    downloadFile(file.id);
+                };
+                actionsCell.appendChild(downloadBtn);
+            }
+            
+            // 删除按钮
+            const deleteBtn = document.createElement('button');
+            deleteBtn.className = 'file-action-btn';
+            deleteBtn.innerHTML = '<i class="fas fa-trash"></i>';
+            deleteBtn.title = '删除';
+            deleteBtn.onclick = (e) => {
+                e.stopPropagation();
+                showDeleteConfirmModal(file);
+            };
+            actionsCell.appendChild(deleteBtn);
+            
+            // 添加到行
+            row.appendChild(nameCell);
+            row.appendChild(sizeCell);
+            row.appendChild(dateCell);
+            row.appendChild(actionsCell);
+            
+            return row;
+        }
+    
+        // 格式化文件大小
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+    
+        // 格式化日期
+        function formatDate(timestamp) {
+            const date = new Date(timestamp);
+            return date.toLocaleString();
+        }
+    
+        // 导航到指定文件夹
+        function navigateTo(folderId) {
+            currentFolderId = folderId;
+
+            // 更新面包屑路径
+            updateBreadcrumb();
+            loadFileList(folderId);
+        }
+    
+        // 设置上传区域
+        function setupUploadArea() {
+            const uploadArea = document.getElementById('uploadArea');
+            
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, preventDefaults, false);
+                document.body.addEventListener(eventName, preventDefaults, false);
+            });
+            
+            ['dragenter', 'dragover'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, highlight, false);
+            });
+            
+            ['dragleave', 'drop'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, unhighlight, false);
+            });
+            
+            uploadArea.addEventListener('drop', handleDrop, false);
+        }
+    
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+    
+        function highlight() {
+            document.getElementById('uploadArea').style.borderColor = 'var(--primary-color)';
+            document.getElementById('uploadArea').style.backgroundColor = 'rgba(108, 92, 231, 0.1)';
+        }
+    
+        function unhighlight() {
+            document.getElementById('uploadArea').style.borderColor = '#ddd';
+            document.getElementById('uploadArea').style.backgroundColor = '';
+        }
+    
+        // 处理拖放文件
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            handleFiles(files);
+        }
+    
+        // 处理选择的文件
+        function handleFileSelect(e) {
+            const files = e.target.files;
+            handleFiles(files);
+            e.target.value = '';
+        }
+    
+        // 处理上传文件
+        function handleFiles(files) {
+            if (files.length === 0) return;
+            
+            const formData = new FormData();
+            for (let i = 0; i < files.length; i++) {
+                formData.append('files', files[i]);
+            }
+            formData.append('parent_id', currentFolderId || '');
+            
+            fetch('/api/upload', {
+                method: 'POST',
+                body: formData,
+                credentials: 'include',
+                headers: {
+                'Authorization': `Bearer ${localStorage.getItem('token') || ''}` // 备用方案
+                },
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('文件上传成功');
+                    loadFileList(currentFolderId);
+                } else {
+                    alert('文件上传失败: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error uploading files:', error);
+                alert('文件上传时出错');
+            });
+        }
+    
+        // 下载文件
+        function downloadFile(fileId) {
+            //这应该发送下载请求，然后带着文件id和token去验证下载
+            window.open(`/api/download?file_id=${fileId}`, '_blank');
+        }
+    
+        // 显示创建文件夹模态框
+        function showCreateFolderModal() {
+            document.getElementById('createFolderModal').style.display = 'flex';
+            document.getElementById('folderName').focus();
+        }
+    
+        // 隐藏创建文件夹模态框
+        function hideCreateFolderModal() {
+            document.getElementById('createFolderModal').style.display = 'none';
+            document.getElementById('folderName').value = '';
+        }
+    
+        // 创建文件夹
+        function createFolder() {
+            const folderName = document.getElementById('folderName').value.trim();
+            if (!folderName) {
+                alert('请输入文件夹名称');
+                return;
+            }
+            
+            fetch('/api/create-folder', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                credentials: 'include',
+                body: JSON.stringify({
+                    parent_id: currentFolderId,
+                    folder_name: folderName
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('文件夹创建成功');
+                    hideCreateFolderModal();
+                    loadFileList(currentFolderId);
+                } else {
+                    alert('文件夹创建失败: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error creating folder:', error);
+                alert('创建文件夹时出错');
+            });
+        }
+    
+        // 显示删除确认模态框
+        function showDeleteConfirmModal(file) {
+            selectedItem = file;
+            document.getElementById('deleteItemName').textContent = file.file_name;
+            document.getElementById('deleteConfirmModal').style.display = 'flex';
+        }
+    
+        // 隐藏删除确认模态框
+        function hideDeleteConfirmModal() {
+            document.getElementById('deleteConfirmModal').style.display = 'none';
+            selectedItem = null;
+        }
+    
+        // 确认删除
+        function confirmDelete() {
+            if (!selectedItem) return;
+            
+            fetch('/api/delete', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                credentials: 'include',
+                body: JSON.stringify({
+                    file_id: selectedItem.id,
+                    is_directory: selectedItem.is_directory
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('删除成功');
+                    hideDeleteConfirmModal();
+                    loadFileList(currentFolderId);
+                } else {
+                    alert('删除失败: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error deleting item:', error);
+                alert('删除时出错');
+            });
+        }
+    
+        // 刷新文件列表
+        function refreshFileList() {
+            loadFileList(currentFolderId);
+        }
+    
+        function logout() {
+            fetch("/logout", {
+                method: "GET",
+                credentials: "include",
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.cookie = "token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+                    window.location.href = "/index";
+                } else {
+                    alert("登出失败：" + (data.message || "未知错误"));
+                }
+            })
+            .catch(error => {
+                console.error("Error during logout:", error);
+            });
+        }
+    </script>
+</body>
+</html>

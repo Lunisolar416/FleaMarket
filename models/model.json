@@ -1,0 +1,15 @@
+{
+    "rdbms": "postgresql",
+    "host": "127.0.0.1",
+    "port": 5432,
+    "dbname": "flea_market",
+    "user": "lunisolar",
+    "passwd": "4164",
+    "tables": [
+        "users"
+    ],
+    "relationships": {
+        "enabled": false,
+        "items": []
+    }
+}

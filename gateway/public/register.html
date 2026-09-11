@@ -1071,59 +1071,34 @@
 
                         REG-001<br>
                         SECURE CONNECTION
-
                     </div>
-
                 </div>
-
-
                 <!-- 错误 / 成功消息 -->
-
                 <div id="message" class="message">
                 </div>
-
-
                 <form id="registerForm">
-
-
                     <!-- 用户名 -->
-
                     <div class="form-group">
-
                         <label class="form-label">
-
                             <span>
                                 用户名
                                 <span class="required">*</span>
                             </span>
-
                             <span>
                                 USERNAME
                             </span>
-
                         </label>
-
-
                         <div class="input-wrapper">
-
                             <span class="input-prefix">
                                 ›
                             </span>
-
                             <input id="username" name="username" type="text" placeholder="输入交易用户名"
                                 autocomplete="username" minlength="3" maxlength="32" required>
-
                         </div>
-
                     </div>
-
-
                     <!-- 邮箱 -->
-
                     <div class="form-group">
-
                         <label class="form-label">
-
                             <span>
                                 邮箱
                                 <span class="required">*</span>
@@ -1149,7 +1124,30 @@
 
                     </div>
 
+                    <!-- 昵称 -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <span>
+                                昵称
+                                <span class="required">*</span>
+                            </span>
 
+                            <span>
+                                NICKNAME
+                            </span>
+
+                        </label>
+
+
+                        <div class="input-wrapper">
+
+                            <span class="input-prefix">
+                                @
+                            </span>
+                            <input id="nickname" name="nickname" type="nickname" placeholder="输入你的昵称"
+                                autocomplete="nickname" required>
+                        </div>
+                    </div>
                     <!-- 密码 -->
 
                     <div class="form-group">
@@ -1471,7 +1469,11 @@
                         .getElementById("email")
                         .value
                         .trim();
-
+                const nickname =
+                    document
+                        .getElementById("nickname")
+                        .value
+                        .trim();
                 const password =
                     document
                         .getElementById("password")
@@ -1509,7 +1511,15 @@
 
                     return;
                 }
+                if (nickname.length < 2) {
 
+                    showMessage(
+                        "昵称至少需要 2 个字符。",
+                        "error"
+                    );
+
+                    return;
+                }
 
                 if (
                     password !==
@@ -1568,7 +1578,8 @@
 
                                         email:
                                             email,
-
+                                        nickname:
+                                            nickname,
                                         password:
                                             password
                                     })

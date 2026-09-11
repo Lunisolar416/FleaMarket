@@ -1,0 +1,17 @@
+{
+    "app": {
+        "name": "FleaMarket"
+    },
+    "db_clients": [
+        {
+            "name": "default",
+            "rdbms": "postgresql",
+            "host": "127.0.0.1",
+            "port": 5432,
+            "dbname": "flea_market",
+            "user": "lunisolar",
+            "passwd": "4164",
+            "connection_number": 4
+        }
+    ]
+}

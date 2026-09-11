@@ -6,7 +6,7 @@ find_package(Drogon CONFIG REQUIRED)
 
 add_executable(gateway
     src/main.cc
-    src/GatewayController.h
+    src/GatewayController.cc
 )
 
 target_link_libraries(gateway

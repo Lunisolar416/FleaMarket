@@ -1,0 +1,50 @@
+[
+{
+  "directory": "/home/lunisolar/cpp/FleaMarket/build/gateway",
+  "command": "/usr/bin/c++ -DHAS_YAML_CPP -DYAML_CPP_STATIC_DEFINE -isystem /usr/include/jsoncpp -std=c++17 -o CMakeFiles/gateway.dir/src/main.cc.o -c /home/lunisolar/cpp/FleaMarket/gateway/src/main.cc",
+  "file": "/home/lunisolar/cpp/FleaMarket/gateway/src/main.cc",
+  "output": "gateway/CMakeFiles/gateway.dir/src/main.cc.o"
+},
+{
+  "directory": "/home/lunisolar/cpp/FleaMarket/build/gateway",
+  "command": "/usr/bin/c++ -DHAS_YAML_CPP -DYAML_CPP_STATIC_DEFINE -isystem /usr/include/jsoncpp -std=c++17 -o CMakeFiles/gateway.dir/src/GatewayController.cc.o -c /home/lunisolar/cpp/FleaMarket/gateway/src/GatewayController.cc",
+  "file": "/home/lunisolar/cpp/FleaMarket/gateway/src/GatewayController.cc",
+  "output": "gateway/CMakeFiles/gateway.dir/src/GatewayController.cc.o"
+},
+{
+  "directory": "/home/lunisolar/cpp/FleaMarket/build/AuthService",
+  "command": "/usr/bin/c++ -DHAS_YAML_CPP -DYAML_CPP_STATIC_DEFINE -isystem /usr/include/jsoncpp -std=c++17 -o CMakeFiles/authservice.dir/src/main.cc.o -c /home/lunisolar/cpp/FleaMarket/AuthService/src/main.cc",
+  "file": "/home/lunisolar/cpp/FleaMarket/AuthService/src/main.cc",
+  "output": "AuthService/CMakeFiles/authservice.dir/src/main.cc.o"
+},
+{
+  "directory": "/home/lunisolar/cpp/FleaMarket/build/AuthService",
+  "command": "/usr/bin/c++ -DHAS_YAML_CPP -DYAML_CPP_STATIC_DEFINE -isystem /usr/include/jsoncpp -std=c++17 -o CMakeFiles/authservice.dir/src/AuthController.cc.o -c /home/lunisolar/cpp/FleaMarket/AuthService/src/AuthController.cc",
+  "file": "/home/lunisolar/cpp/FleaMarket/AuthService/src/AuthController.cc",
+  "output": "AuthService/CMakeFiles/authservice.dir/src/AuthController.cc.o"
+},
+{
+  "directory": "/home/lunisolar/cpp/FleaMarket/build/AuthService",
+  "command": "/usr/bin/c++ -DHAS_YAML_CPP -DYAML_CPP_STATIC_DEFINE -isystem /usr/include/jsoncpp -std=c++17 -o CMakeFiles/authservice.dir/src/AuthService.cc.o -c /home/lunisolar/cpp/FleaMarket/AuthService/src/AuthService.cc",
+  "file": "/home/lunisolar/cpp/FleaMarket/AuthService/src/AuthService.cc",
+  "output": "AuthService/CMakeFiles/authservice.dir/src/AuthService.cc.o"
+},
+{
+  "directory": "/home/lunisolar/cpp/FleaMarket/build/AuthService",
+  "command": "/usr/bin/c++ -DHAS_YAML_CPP -DYAML_CPP_STATIC_DEFINE -isystem /usr/include/jsoncpp -std=c++17 -o CMakeFiles/authservice.dir/src/AuthRepository.cc.o -c /home/lunisolar/cpp/FleaMarket/AuthService/src/AuthRepository.cc",
+  "file": "/home/lunisolar/cpp/FleaMarket/AuthService/src/AuthRepository.cc",
+  "output": "AuthService/CMakeFiles/authservice.dir/src/AuthRepository.cc.o"
+},
+{
+  "directory": "/home/lunisolar/cpp/FleaMarket/build/AuthService",
+  "command": "/usr/bin/c++ -DHAS_YAML_CPP -DYAML_CPP_STATIC_DEFINE -isystem /usr/include/jsoncpp -std=c++17 -o CMakeFiles/authservice.dir/__/models/Users.cc.o -c /home/lunisolar/cpp/FleaMarket/models/Users.cc",
+  "file": "/home/lunisolar/cpp/FleaMarket/models/Users.cc",
+  "output": "AuthService/CMakeFiles/authservice.dir/__/models/Users.cc.o"
+},
+{
+  "directory": "/home/lunisolar/cpp/FleaMarket/build/AuthService",
+  "command": "/usr/bin/c++ -DHAS_YAML_CPP -DYAML_CPP_STATIC_DEFINE -isystem /usr/include/jsoncpp -std=c++17 -o CMakeFiles/authservice.dir/__/util/hash.cc.o -c /home/lunisolar/cpp/FleaMarket/util/hash.cc",
+  "file": "/home/lunisolar/cpp/FleaMarket/util/hash.cc",
+  "output": "AuthService/CMakeFiles/authservice.dir/__/util/hash.cc.o"
+}
+]
