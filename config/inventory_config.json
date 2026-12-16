@@ -1,0 +1,36 @@
+{
+    "app": {
+        "name": "FleaMarket-InventoryService",
+        "number_of_threads": 4
+    },
+    "listeners": [
+        {
+            "address": "127.0.0.1",
+            "port": 9003,
+            "https": false
+        }
+    ],
+    "db_clients": [
+        {
+            "name": "default",
+            "rdbms": "postgresql",
+            "host": "127.0.0.1",
+            "port": 5432,
+            "dbname": "flea_market",
+            "user": "lunisolar",
+            "passwd": "4164",
+            "connection_number": 4
+        }
+    ],
+    "plugins": [
+        {
+            "name": "InventoryPlugin",
+            "dependencies": [],
+            "config": {
+                "address": "amqp://guest:guest@127.0.0.1/",
+                "queue": "inventory.init",
+                "max_pending_publishes": 10000
+            }
+        }
+    ]
+}

@@ -1,5 +1,5 @@
-#ifndef USER_CONTROLLER_H_
-#define USER_CONTROLLER_H_
+#ifndef AUTH_CONTROLLER_H_
+#define AUTH_CONTROLLER_H_
 #include "../include/AuthService.h"
 #include <drogon/HttpController.h>
 #include <drogon/HttpTypes.h>
@@ -16,7 +16,6 @@ class AuthController : public drogon::HttpController<AuthController>
 
     ADD_METHOD_TO(AuthController::handleRegister, "/api/register", drogon::Post);
     ADD_METHOD_TO(AuthController::handlelogin, "/api/login", drogon::Post);
-    ADD_METHOD_TO(AuthController::handleCheckToken, "/api/check_token", drogon::Get);
     METHOD_LIST_END;
 
   private:
@@ -25,8 +24,6 @@ class AuthController : public drogon::HttpController<AuthController>
 
     void handlelogin(const drogon::HttpRequestPtr& req,
                      std::function<void(const drogon::HttpResponsePtr&)>&& callback);
-    void handleCheckToken(const drogon::HttpRequestPtr& req,
-                          std::function<void(const drogon::HttpResponsePtr&)>&& callback);
 
   private:
     AuthService m_userService;

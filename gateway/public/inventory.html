@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora | 仓库</title>
+
+    <style>
+        :root {
+            --bg: #0d0f13;
+            --panel: #151922;
+            --panel-light: #1b202b;
+            --border: #2b3240;
+            --text: #e8eaf0;
+            --muted: #8c96a8;
+            --purple: #6c5ce7;
+            --purple-light: #8b7cff;
+            --cyan: #00c2cb;
+            --danger: #ff5d73;
+            --success: #4bd6a0;
+            --cell-size: 54px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 15% 0%, rgba(108, 92, 231, 0.13), transparent 35%),
+                radial-gradient(circle at 90% 10%, rgba(0, 194, 203, 0.08), transparent 30%),
+                var(--bg);
+            font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .page {
+            width: min(1500px, calc(100% - 40px));
+            margin: 0 auto;
+            padding: 28px 0 48px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 26px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-mark {
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--purple), var(--cyan));
+            box-shadow: 0 0 24px rgba(108, 92, 231, 0.25);
+        }
+
+        .brand-name {
+            font-size: 18px;
+            font-weight: 750;
+            letter-spacing: 0.08em;
+        }
+
+        .brand-subtitle {
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: 0.16em;
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .button {
+            min-height: 38px;
+            padding: 0 15px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            color: var(--text);
+            background: var(--panel);
+            cursor: pointer;
+            transition: 0.18s ease;
+        }
+
+        .button:hover {
+            border-color: var(--purple-light);
+            background: var(--panel-light);
+        }
+
+        .button.primary {
+            border-color: transparent;
+            color: white;
+            background: linear-gradient(110deg, var(--purple), #5546c9);
+        }
+
+        .button.danger:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .profile-panel {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 20px 22px;
+            margin-bottom: 22px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: rgba(21, 25, 34, 0.92);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.16);
+        }
+
+        .avatar {
+            display: grid;
+            place-items: center;
+            flex: 0 0 58px;
+            width: 58px;
+            height: 58px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 194, 203, 0.4);
+            border-radius: 15px;
+            color: var(--cyan);
+            background: #202633;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .nickname {
+            overflow: hidden;
+            font-size: 18px;
+            font-weight: 700;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .profile-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .meta-tag {
+            padding: 4px 8px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: #11151c;
+        }
+
+        .balance {
+            text-align: right;
+        }
+
+        .balance-label {
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: 0.12em;
+        }
+
+        .balance-value {
+            margin-top: 6px;
+            color: var(--cyan);
+            font-size: 22px;
+            font-weight: 750;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 280px;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .panel {
+            min-width: 0;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: rgba(21, 25, 34, 0.94);
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .panel-title {
+            font-size: 14px;
+            font-weight: 750;
+            letter-spacing: 0.08em;
+        }
+
+        .panel-subtitle {
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .status {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .status.error {
+            color: var(--danger);
+        }
+
+        .status.success {
+            color: var(--success);
+        }
+
+        .capacity {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .capacity-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 9px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .capacity-number {
+            color: var(--text);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .capacity-track {
+            height: 7px;
+            overflow: hidden;
+            border-radius: 20px;
+            background: #292f3b;
+        }
+
+        .capacity-fill {
+            width: 0;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--purple), var(--cyan));
+            transition: width 0.25s ease;
+        }
+
+        .warehouse-scroll {
+            overflow: auto;
+            max-height: 72vh;
+            padding: 18px;
+        }
+
+        .warehouse-grid {
+            position: relative;
+            display: grid;
+            width: max-content;
+            min-width: 100%;
+            align-content: start;
+            background-color: #11151c;
+            background-image:
+                linear-gradient(to right, rgba(120, 135, 158, 0.16) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(120, 135, 158, 0.16) 1px, transparent 1px);
+            background-size: var(--cell-size) var(--cell-size);
+            border: 1px solid #303847;
+        }
+
+        .warehouse-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 0;
+            min-height: 0;
+            overflow: hidden;
+            padding: 5px;
+            border: 1px solid rgba(0, 194, 203, 0.45);
+            border-radius: 4px;
+            color: #e9faff;
+            background: linear-gradient(145deg, rgba(35, 52, 67, 0.96), rgba(22, 31, 43, 0.96));
+            cursor: pointer;
+            transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+        }
+
+        .warehouse-item:hover {
+            z-index: 2;
+            border-color: var(--cyan);
+            box-shadow: inset 0 0 0 1px rgba(0, 194, 203, 0.3);
+        }
+
+        .warehouse-item.selected {
+            z-index: 3;
+            border-color: var(--purple-light);
+            background: linear-gradient(145deg, rgba(83, 69, 169, 0.95), rgba(28, 37, 58, 0.98));
+            box-shadow: inset 0 0 0 1px var(--purple-light), 0 0 18px rgba(108, 92, 231, 0.2);
+        }
+
+        .item-icon {
+            max-width: 100%;
+            max-height: 72%;
+            object-fit: contain;
+            pointer-events: none;
+        }
+
+        .item-fallback {
+            color: var(--cyan);
+            font-size: clamp(11px, 1.3vw, 20px);
+            font-weight: 800;
+            text-align: center;
+            overflow-wrap: anywhere;
+            pointer-events: none;
+        }
+
+        .item-name {
+            position: absolute;
+            right: 3px;
+            bottom: 3px;
+            left: 3px;
+            overflow: hidden;
+            color: rgba(235, 243, 255, 0.82);
+            font-size: 9px;
+            text-align: center;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        .sidebar {
+            display: grid;
+            gap: 18px;
+        }
+
+        .detail-body {
+            padding: 18px;
+        }
+
+        .detail-empty {
+            padding: 22px 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        .detail-icon {
+            display: grid;
+            place-items: center;
+            width: 100%;
+            height: 130px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #11151c;
+        }
+
+        .detail-icon img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+        }
+
+        .detail-icon .item-fallback {
+            font-size: 38px;
+        }
+
+        .detail-name {
+            margin-bottom: 14px;
+            font-size: 16px;
+            font-weight: 750;
+            overflow-wrap: anywhere;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 0;
+            border-top: 1px solid rgba(43, 50, 64, 0.75);
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .detail-row strong {
+            color: var(--text);
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 0 20px 18px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            background: var(--cyan);
+        }
+
+        .legend-dot.purple {
+            background: var(--purple-light);
+        }
+
+        .toast {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            z-index: 10;
+            max-width: min(420px, calc(100vw - 48px));
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            background: #1a202b;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(8px);
+            transition: 0.2s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 900px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .warehouse-scroll {
+                max-height: 60vh;
+            }
+        }
+
+        @media (max-width: 600px) {
+            :root {
+                --cell-size: 42px;
+            }
+
+            .page {
+                width: min(100% - 24px, 1500px);
+                padding-top: 16px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+            }
+
+            .brand-name {
+                font-size: 15px;
+            }
+
+            .top-actions {
+                flex-direction: column;
+            }
+
+            .profile-panel {
+                gap: 12px;
+                padding: 14px;
+            }
+
+            .avatar {
+                width: 48px;
+                height: 48px;
+                flex-basis: 48px;
+            }
+
+            .balance-value {
+                font-size: 17px;
+            }
+
+            .sidebar {
+                grid-template-columns: 1fr;
+            }
+
+            .panel-header {
+                padding: 15px;
+            }
+
+            .warehouse-scroll {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark">A</div>
+                <div>
+                    <div class="brand-name">AURORA</div>
+                    <div class="brand-subtitle">FLEA MARKET · STASH</div>
+                </div>
+            </div>
+
+            <div class="top-actions">
+                <button class="button" id="refreshBtn" type="button">刷新仓库</button>
+                <button class="button danger" id="logoutBtn" type="button">退出登录</button>
+            </div>
+        </header>
+
+        <section class="profile-panel">
+            <div class="avatar" id="avatar">A</div>
+
+            <div class="profile-info">
+                <div class="nickname" id="nickname">正在获取用户信息…</div>
+                <div class="profile-meta">
+                    <span class="meta-tag" id="level">等级 --</span>
+                    <span class="meta-tag">个人仓库</span>
+                </div>
+            </div>
+
+            <div class="balance">
+                <div class="balance-label">ROUBLES</div>
+                <div class="balance-value" id="balanceValue">-- ₽</div>
+            </div>
+        </section>
+
+        <main class="layout">
+            <section class="panel">
+                <div class="panel-header">
+                    <div>
+                        <div class="panel-title">仓库管理</div>
+                        <div class="panel-subtitle">点击物品查看详情</div>
+                    </div>
+                    <div class="status" id="inventoryStatus">等待加载</div>
+                </div>
+
+                <div class="capacity">
+                    <div class="capacity-top">
+                        <span>仓库占用</span>
+                        <span class="capacity-number" id="capacityText">-- / -- 格</span>
+                    </div>
+                    <div class="capacity-track">
+                        <div class="capacity-fill" id="capacityFill"></div>
+                    </div>
+                </div>
+
+                <div class="warehouse-scroll">
+                    <div class="warehouse-grid" id="warehouseGrid"></div>
+                </div>
+
+                <div class="legend">
+                    <span><i class="legend-dot"></i>仓库物品</span>
+                    <span><i class="legend-dot purple"></i>当前选中</span>
+                    <span id="itemSummary">物品：--</span>
+                </div>
+            </section>
+
+            <aside class="sidebar">
+                <section class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <div class="panel-title">物品详情</div>
+                            <div class="panel-subtitle">ITEM INSPECTOR</div>
+                        </div>
+                    </div>
+                    <div class="detail-body" id="itemDetail">
+                        <div class="detail-empty">选择仓库中的物品<br>查看它的基础信息</div>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <div class="panel-title">仓库状态</div>
+                            <div class="panel-subtitle">STASH STATUS</div>
+                        </div>
+                    </div>
+                    <div class="detail-body">
+                        <div class="detail-row">
+                            <span>仓库尺寸</span>
+                            <strong id="warehouseSize">-- × --</strong>
+                        </div>
+                        <div class="detail-row">
+                            <span>物品数量</span>
+                            <strong id="itemCount">--</strong>
+                        </div>
+                        <div class="detail-row">
+                            <span>已占用格子</span>
+                            <strong id="usedCapacity">--</strong>
+                        </div>
+                        <div class="detail-row">
+                            <span>总格子数</span>
+                            <strong id="totalCapacity">--</strong>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+        </main>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const API_BASE = "";
+        const TOKEN_KEY = "token";
+
+        const elements = {
+            nickname: document.getElementById("nickname"),
+            avatar: document.getElementById("avatar"),
+            level: document.getElementById("level"),
+            balanceValue: document.getElementById("balanceValue"),
+            inventoryStatus: document.getElementById("inventoryStatus"),
+            itemSummary: document.getElementById("itemSummary"),
+            warehouseGrid: document.getElementById("warehouseGrid"),
+            itemDetail: document.getElementById("itemDetail"),
+            capacityText: document.getElementById("capacityText"),
+            capacityFill: document.getElementById("capacityFill"),
+            warehouseSize: document.getElementById("warehouseSize"),
+            itemCount: document.getElementById("itemCount"),
+            usedCapacity: document.getElementById("usedCapacity"),
+            totalCapacity: document.getElementById("totalCapacity"),
+            toast: document.getElementById("toast")
+        };
+
+        let inventoryItems = [];
+        let selectedItemId = null;
+        let toastTimer = null;
+
+        function getToken() {
+            return localStorage.getItem(TOKEN_KEY);
+        }
+
+        function redirectToLogin() {
+            localStorage.removeItem(TOKEN_KEY);
+            window.location.href = "/index.html";
+        }
+
+        async function apiFetch(path, options = {}) {
+            const token = getToken();
+
+            if (!token) {
+                redirectToLogin();
+                throw new Error("未登录");
+            }
+
+            const headers = new Headers(options.headers || {});
+            headers.set("Authorization", `Bearer ${token}`);
+
+            if (options.body && !headers.has("Content-Type")) {
+                headers.set("Content-Type", "application/json");
+            }
+
+            const response = await fetch(`${API_BASE}${path}`, {
+                ...options,
+                headers,
+                credentials: "include"
+            });
+
+            if (response.status === 401) {
+                redirectToLogin();
+                throw new Error("登录状态已失效");
+            }
+
+            return response;
+        }
+
+        async function readJsonResponse(response) {
+            let data;
+
+            try {
+                data = await response.json();
+            } catch {
+                throw new Error("服务器返回的内容不是有效 JSON");
+            }
+
+            if (!response.ok) {
+                throw new Error(data.message || `请求失败：${response.status}`);
+            }
+
+            return data;
+        }
+
+        function showToast(message) {
+            elements.toast.textContent = message;
+            elements.toast.classList.add("show");
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                elements.toast.classList.remove("show");
+            }, 2600);
+        }
+
+        function formatNumber(value) {
+            const number = Number(value);
+            return Number.isFinite(number) ? number.toLocaleString("zh-CN") : "--";
+        }
+
+        function getInitial(name) {
+            const value = String(name || "A").trim();
+            return value ? value.slice(0, 1).toUpperCase() : "A";
+        }
+
+        async function loadUserProfile() {
+            const response = await apiFetch("/api/user/profile");
+            const result = await readJsonResponse(response);
+
+            if (result.success !== true || !result.data) {
+                throw new Error(result.message || "获取用户信息失败");
+            }
+
+            const user = result.data;
+            const nickname = user.nickname || user.username || "未命名用户";
+
+            elements.nickname.textContent = nickname;
+            elements.level.textContent = `等级 ${user.level ?? "--"}`;
+            elements.balanceValue.textContent =
+                `${formatNumber(user.roubles ?? user.balance)} ₽`;
+
+            if (user.avatar) {
+                const image = document.createElement("img");
+                image.src = user.avatar;
+                image.alt = "用户头像";
+                image.onerror = () => {
+                    elements.avatar.textContent = getInitial(nickname);
+                };
+
+                elements.avatar.replaceChildren(image);
+            } else {
+                elements.avatar.textContent = getInitial(nickname);
+            }
+        }
+
+        function normalizeInventory(data) {
+            const width = Number(data.width);
+            const height = Number(data.height);
+            const rawItems = Array.isArray(data.items) ? data.items : [];
+
+            if (!Number.isInteger(width) || !Number.isInteger(height) ||
+                width <= 0 || height <= 0) {
+                throw new Error("仓库尺寸不正确");
+            }
+
+            const occupied = new Set();
+
+            const items = rawItems.map((raw, index) => {
+                const item = {
+                    ...raw,
+                    id: raw.id ?? `item-${index}`,
+                    name: raw.name || "未命名物品",
+                    x: Number(raw.x),
+                    y: Number(raw.y),
+                    width: Number(raw.width ?? 1),
+                    height: Number(raw.height ?? 1)
+                };
+
+                if (
+                    !Number.isInteger(item.x) ||
+                    !Number.isInteger(item.y) ||
+                    !Number.isInteger(item.width) ||
+                    !Number.isInteger(item.height) ||
+                    item.x < 0 || item.y < 0 ||
+                    item.width <= 0 || item.height <= 0 ||
+                    item.x + item.width > width ||
+                    item.y + item.height > height
+                ) {
+                    throw new Error(`物品“${item.name}”的位置或尺寸超出仓库范围`);
+                }
+
+                for (let y = item.y; y < item.y + item.height; y++) {
+                    for (let x = item.x; x < item.x + item.width; x++) {
+                        const key = `${x},${y}`;
+
+                        if (occupied.has(key)) {
+                            throw new Error(`物品“${item.name}”与其他物品位置重叠`);
+                        }
+
+                        occupied.add(key);
+                    }
+                }
+
+                return item;
+            });
+
+            return {
+                width,
+                height,
+                items,
+                usedCells: items.reduce((sum, item) => {
+                    return sum + item.width * item.height;
+                }, 0)
+            };
+        }
+
+        function makeFallbackIcon(name) {
+            const node = document.createElement("div");
+            node.className = "item-fallback";
+            node.textContent = getInitial(name);
+            return node;
+        }
+
+        function makeItemVisual(item, detail = false) {
+            const wrapper = document.createElement("div");
+
+            if (item.icon) {
+                const image = document.createElement("img");
+                image.className = "item-icon";
+                image.src = item.icon;
+                image.alt = item.name;
+                image.onerror = () => {
+                    image.replaceWith(makeFallbackIcon(item.name));
+                };
+                wrapper.appendChild(image);
+            } else {
+                wrapper.appendChild(makeFallbackIcon(item.name));
+            }
+
+            if (!detail) {
+                const name = document.createElement("div");
+                name.className = "item-name";
+                name.textContent = item.name;
+                wrapper.appendChild(name);
+            }
+
+            return wrapper;
+        }
+
+        function renderWarehouse(inventory) {
+            const { width, height, items, usedCells } = inventory;
+            const totalCells = width * height;
+
+            elements.warehouseGrid.replaceChildren();
+            elements.warehouseGrid.style.gridTemplateColumns =
+                `repeat(${width}, var(--cell-size))`;
+            elements.warehouseGrid.style.gridTemplateRows =
+                `repeat(${height}, var(--cell-size))`;
+
+            for (const item of items) {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "warehouse-item";
+                button.dataset.itemId = String(item.id);
+                button.style.gridColumn = `${item.x + 1} / span ${item.width}`;
+                button.style.gridRow = `${item.y + 1} / span ${item.height}`;
+                button.title = `${item.name}（${item.width} × ${item.height}）`;
+
+                if (String(item.id) === String(selectedItemId)) {
+                    button.classList.add("selected");
+                }
+
+                button.appendChild(makeItemVisual(item));
+
+                button.addEventListener("click", () => {
+                    selectedItemId = item.id;
+                    renderWarehouse(inventory);
+                    renderItemDetail(item);
+                });
+
+                elements.warehouseGrid.appendChild(button);
+            }
+
+            elements.warehouseSize.textContent = `${width} × ${height}`;
+            elements.itemCount.textContent = String(items.length);
+            elements.usedCapacity.textContent = String(usedCells);
+            elements.totalCapacity.textContent = String(totalCells);
+            elements.capacityText.textContent = `${usedCells} / ${totalCells} 格`;
+            elements.capacityFill.style.width =
+                `${Math.min(100, totalCells ? usedCells / totalCells * 100 : 0)}%`;
+            elements.itemSummary.textContent = `物品：${items.length}`;
+            elements.inventoryStatus.textContent = "仓库已加载";
+            elements.inventoryStatus.className = "status success";
+        }
+
+        function renderItemDetail(item) {
+            if (!item) {
+                elements.itemDetail.innerHTML =
+                    '<div class="detail-empty">选择仓库中的物品<br>查看它的基础信息</div>';
+                return;
+            }
+
+            elements.itemDetail.replaceChildren();
+
+            const icon = document.createElement("div");
+            icon.className = "detail-icon";
+            icon.appendChild(makeItemVisual(item, true));
+
+            const name = document.createElement("div");
+            name.className = "detail-name";
+            name.textContent = item.name;
+
+            elements.itemDetail.append(icon, name);
+            addDetailRow("物品 ID", item.id);
+            addDetailRow("占用尺寸", `${item.width} × ${item.height}`);
+            addDetailRow("仓库坐标", `X: ${item.x}，Y: ${item.y}`);
+
+            if (item.quantity != null) {
+                addDetailRow("数量", item.quantity);
+            }
+
+            if (item.price != null) {
+                addDetailRow("参考价格", `${formatNumber(item.price)} ₽`);
+            }
+        }
+
+        function addDetailRow(label, value) {
+            const row = document.createElement("div");
+            row.className = "detail-row";
+
+            const title = document.createElement("span");
+            title.textContent = label;
+
+            const content = document.createElement("strong");
+            content.textContent = String(value);
+
+            row.append(title, content);
+            elements.itemDetail.appendChild(row);
+        }
+
+        async function loadInventory() {
+            elements.inventoryStatus.textContent = "正在加载…";
+            elements.inventoryStatus.className = "status";
+
+            const response = await apiFetch("/api/inventory");
+            const result = await readJsonResponse(response);
+
+            if (result.success !== true || !result.data) {
+                throw new Error(result.message || "获取仓库失败");
+            }
+
+            const inventory = normalizeInventory(result.data);
+            inventoryItems = inventory.items;
+
+            if (
+                selectedItemId != null &&
+                !inventoryItems.some(item => String(item.id) === String(selectedItemId))
+            ) {
+                selectedItemId = null;
+            }
+
+            renderWarehouse(inventory);
+
+            const selected = inventoryItems.find(
+                item => String(item.id) === String(selectedItemId)
+            );
+            renderItemDetail(selected || null);
+        }
+
+        async function loadPage() {
+            try {
+                await Promise.all([
+                    loadUserProfile(),
+                    loadInventory()
+                ]);
+            } catch (error) {
+                console.error(error);
+                elements.inventoryStatus.textContent = error.message;
+                elements.inventoryStatus.className = "status error";
+                showToast(error.message || "页面加载失败");
+            }
+        }
+
+        document.getElementById("refreshBtn").addEventListener("click", loadPage);
+
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+            localStorage.removeItem(TOKEN_KEY);
+            window.location.href = "/index.html";
+        });
+
+        loadPage();
+    </script>
+</body>
+
+</html>

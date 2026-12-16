@@ -1,0 +1,2 @@
+/usr/bin/ar qc libwarehouse_proto.a CMakeFiles/warehouse_proto.dir/generated/warehouse.pb.cc.o CMakeFiles/warehouse_proto.dir/generated/warehouse.grpc.pb.cc.o
+/usr/bin/ranlib libwarehouse_proto.a

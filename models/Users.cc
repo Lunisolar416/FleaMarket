@@ -23,6 +23,8 @@ const std::string Users::Cols::_status = "\"status\"";
 const std::string Users::Cols::_created_at = "\"created_at\"";
 const std::string Users::Cols::_updated_at = "\"updated_at\"";
 const std::string Users::Cols::_last_login_at = "\"last_login_at\"";
+const std::string Users::Cols::_salt = "\"salt\"";
+const std::string Users::Cols::_level = "\"level\"";
 const std::string Users::primaryKeyName = "id";
 const bool Users::hasPrimaryKey = true;
 const std::string Users::tableName = "\"users\"";
@@ -37,7 +39,9 @@ const std::vector<typename Users::MetaData> Users::metaData_={
 {"status","short","smallint",2,0,0,1},
 {"created_at","::trantor::Date","timestamp with time zone",0,0,0,1},
 {"updated_at","::trantor::Date","timestamp with time zone",0,0,0,1},
-{"last_login_at","::trantor::Date","timestamp with time zone",0,0,0,0}
+{"last_login_at","::trantor::Date","timestamp with time zone",0,0,0,0},
+{"salt","std::string","character varying",64,0,0,1},
+{"level","int32_t","integer",4,0,0,1}
 };
 const std::string &Users::getColumnName(size_t index) noexcept(false)
 {
@@ -145,11 +149,19 @@ Users::Users(const Row &r, const ssize_t indexOffset) noexcept
                 lastLoginAt_=std::make_shared<::trantor::Date>(t*1000000+decimalNum);
             }
         }
+        if(!r["salt"].isNull())
+        {
+            salt_=std::make_shared<std::string>(r["salt"].as<std::string>());
+        }
+        if(!r["level"].isNull())
+        {
+            level_=std::make_shared<int32_t>(r["level"].as<int32_t>());
+        }
     }
     else
     {
         size_t offset = (size_t)indexOffset;
-        if(offset + 10 > r.size())
+        if(offset + 12 > r.size())
         {
             LOG_FATAL << "Invalid SQL result for this model";
             return;
@@ -262,13 +274,23 @@ Users::Users(const Row &r, const ssize_t indexOffset) noexcept
                 lastLoginAt_=std::make_shared<::trantor::Date>(t*1000000+decimalNum);
             }
         }
+        index = offset + 10;
+        if(!r[index].isNull())
+        {
+            salt_=std::make_shared<std::string>(r[index].as<std::string>());
+        }
+        index = offset + 11;
+        if(!r[index].isNull())
+        {
+            level_=std::make_shared<int32_t>(r[index].as<int32_t>());
+        }
     }
 
 }
 
 Users::Users(const Json::Value &pJson, const std::vector<std::string> &pMasqueradingVector) noexcept(false)
 {
-    if(pMasqueradingVector.size() != 10)
+    if(pMasqueradingVector.size() != 12)
     {
         LOG_ERROR << "Bad masquerading vector";
         return;
@@ -408,6 +430,22 @@ Users::Users(const Json::Value &pJson, const std::vector<std::string> &pMasquera
                 }
                 lastLoginAt_=std::make_shared<::trantor::Date>(t*1000000+decimalNum);
             }
+        }
+    }
+    if(!pMasqueradingVector[10].empty() && pJson.isMember(pMasqueradingVector[10]))
+    {
+        dirtyFlag_[10] = true;
+        if(!pJson[pMasqueradingVector[10]].isNull())
+        {
+            salt_=std::make_shared<std::string>(pJson[pMasqueradingVector[10]].asString());
+        }
+    }
+    if(!pMasqueradingVector[11].empty() && pJson.isMember(pMasqueradingVector[11]))
+    {
+        dirtyFlag_[11] = true;
+        if(!pJson[pMasqueradingVector[11]].isNull())
+        {
+            level_=std::make_shared<int32_t>((int32_t)pJson[pMasqueradingVector[11]].asInt64());
         }
     }
 }
@@ -551,12 +589,28 @@ Users::Users(const Json::Value &pJson) noexcept(false)
             }
         }
     }
+    if(pJson.isMember("salt"))
+    {
+        dirtyFlag_[10]=true;
+        if(!pJson["salt"].isNull())
+        {
+            salt_=std::make_shared<std::string>(pJson["salt"].asString());
+        }
+    }
+    if(pJson.isMember("level"))
+    {
+        dirtyFlag_[11]=true;
+        if(!pJson["level"].isNull())
+        {
+            level_=std::make_shared<int32_t>((int32_t)pJson["level"].asInt64());
+        }
+    }
 }
 
 void Users::updateByMasqueradedJson(const Json::Value &pJson,
                                             const std::vector<std::string> &pMasqueradingVector) noexcept(false)
 {
-    if(pMasqueradingVector.size() != 10)
+    if(pMasqueradingVector.size() != 12)
     {
         LOG_ERROR << "Bad masquerading vector";
         return;
@@ -697,6 +751,22 @@ void Users::updateByMasqueradedJson(const Json::Value &pJson,
             }
         }
     }
+    if(!pMasqueradingVector[10].empty() && pJson.isMember(pMasqueradingVector[10]))
+    {
+        dirtyFlag_[10] = true;
+        if(!pJson[pMasqueradingVector[10]].isNull())
+        {
+            salt_=std::make_shared<std::string>(pJson[pMasqueradingVector[10]].asString());
+        }
+    }
+    if(!pMasqueradingVector[11].empty() && pJson.isMember(pMasqueradingVector[11]))
+    {
+        dirtyFlag_[11] = true;
+        if(!pJson[pMasqueradingVector[11]].isNull())
+        {
+            level_=std::make_shared<int32_t>((int32_t)pJson[pMasqueradingVector[11]].asInt64());
+        }
+    }
 }
 
 void Users::updateByJson(const Json::Value &pJson) noexcept(false)
@@ -835,6 +905,22 @@ void Users::updateByJson(const Json::Value &pJson) noexcept(false)
                 }
                 lastLoginAt_=std::make_shared<::trantor::Date>(t*1000000+decimalNum);
             }
+        }
+    }
+    if(pJson.isMember("salt"))
+    {
+        dirtyFlag_[10] = true;
+        if(!pJson["salt"].isNull())
+        {
+            salt_=std::make_shared<std::string>(pJson["salt"].asString());
+        }
+    }
+    if(pJson.isMember("level"))
+    {
+        dirtyFlag_[11] = true;
+        if(!pJson["level"].isNull())
+        {
+            level_=std::make_shared<int32_t>((int32_t)pJson["level"].asInt64());
         }
     }
 }
@@ -1049,6 +1135,45 @@ void Users::setLastLoginAtToNull() noexcept
     dirtyFlag_[9] = true;
 }
 
+const std::string &Users::getValueOfSalt() const noexcept
+{
+    static const std::string defaultValue = std::string();
+    if(salt_)
+        return *salt_;
+    return defaultValue;
+}
+const std::shared_ptr<std::string> &Users::getSalt() const noexcept
+{
+    return salt_;
+}
+void Users::setSalt(const std::string &pSalt) noexcept
+{
+    salt_ = std::make_shared<std::string>(pSalt);
+    dirtyFlag_[10] = true;
+}
+void Users::setSalt(std::string &&pSalt) noexcept
+{
+    salt_ = std::make_shared<std::string>(std::move(pSalt));
+    dirtyFlag_[10] = true;
+}
+
+const int32_t &Users::getValueOfLevel() const noexcept
+{
+    static const int32_t defaultValue = int32_t();
+    if(level_)
+        return *level_;
+    return defaultValue;
+}
+const std::shared_ptr<int32_t> &Users::getLevel() const noexcept
+{
+    return level_;
+}
+void Users::setLevel(const int32_t &pLevel) noexcept
+{
+    level_ = std::make_shared<int32_t>(pLevel);
+    dirtyFlag_[11] = true;
+}
+
 void Users::updateId(const uint64_t id)
 {
 }
@@ -1064,7 +1189,9 @@ const std::vector<std::string> &Users::insertColumns() noexcept
         "status",
         "created_at",
         "updated_at",
-        "last_login_at"
+        "last_login_at",
+        "salt",
+        "level"
     };
     return inCols;
 }
@@ -1170,6 +1297,28 @@ void Users::outputArgs(drogon::orm::internal::SqlBinder &binder) const
             binder << nullptr;
         }
     }
+    if(dirtyFlag_[10])
+    {
+        if(getSalt())
+        {
+            binder << getValueOfSalt();
+        }
+        else
+        {
+            binder << nullptr;
+        }
+    }
+    if(dirtyFlag_[11])
+    {
+        if(getLevel())
+        {
+            binder << getValueOfLevel();
+        }
+        else
+        {
+            binder << nullptr;
+        }
+    }
 }
 
 const std::vector<std::string> Users::updateColumns() const
@@ -1210,6 +1359,14 @@ const std::vector<std::string> Users::updateColumns() const
     if(dirtyFlag_[9])
     {
         ret.push_back(getColumnName(9));
+    }
+    if(dirtyFlag_[10])
+    {
+        ret.push_back(getColumnName(10));
+    }
+    if(dirtyFlag_[11])
+    {
+        ret.push_back(getColumnName(11));
     }
     return ret;
 }
@@ -1315,6 +1472,28 @@ void Users::updateArgs(drogon::orm::internal::SqlBinder &binder) const
             binder << nullptr;
         }
     }
+    if(dirtyFlag_[10])
+    {
+        if(getSalt())
+        {
+            binder << getValueOfSalt();
+        }
+        else
+        {
+            binder << nullptr;
+        }
+    }
+    if(dirtyFlag_[11])
+    {
+        if(getLevel())
+        {
+            binder << getValueOfLevel();
+        }
+        else
+        {
+            binder << nullptr;
+        }
+    }
 }
 Json::Value Users::toJson() const
 {
@@ -1399,6 +1578,22 @@ Json::Value Users::toJson() const
     {
         ret["last_login_at"]=Json::Value();
     }
+    if(getSalt())
+    {
+        ret["salt"]=getValueOfSalt();
+    }
+    else
+    {
+        ret["salt"]=Json::Value();
+    }
+    if(getLevel())
+    {
+        ret["level"]=getValueOfLevel();
+    }
+    else
+    {
+        ret["level"]=Json::Value();
+    }
     return ret;
 }
 
@@ -1411,7 +1606,7 @@ Json::Value Users::toMasqueradedJson(
     const std::vector<std::string> &pMasqueradingVector) const
 {
     Json::Value ret;
-    if(pMasqueradingVector.size() == 10)
+    if(pMasqueradingVector.size() == 12)
     {
         if(!pMasqueradingVector[0].empty())
         {
@@ -1523,6 +1718,28 @@ Json::Value Users::toMasqueradedJson(
                 ret[pMasqueradingVector[9]]=Json::Value();
             }
         }
+        if(!pMasqueradingVector[10].empty())
+        {
+            if(getSalt())
+            {
+                ret[pMasqueradingVector[10]]=getValueOfSalt();
+            }
+            else
+            {
+                ret[pMasqueradingVector[10]]=Json::Value();
+            }
+        }
+        if(!pMasqueradingVector[11].empty())
+        {
+            if(getLevel())
+            {
+                ret[pMasqueradingVector[11]]=getValueOfLevel();
+            }
+            else
+            {
+                ret[pMasqueradingVector[11]]=Json::Value();
+            }
+        }
         return ret;
     }
     LOG_ERROR << "Masquerade failed";
@@ -1606,6 +1823,22 @@ Json::Value Users::toMasqueradedJson(
     {
         ret["last_login_at"]=Json::Value();
     }
+    if(getSalt())
+    {
+        ret["salt"]=getValueOfSalt();
+    }
+    else
+    {
+        ret["salt"]=Json::Value();
+    }
+    if(getLevel())
+    {
+        ret["level"]=getValueOfLevel();
+    }
+    else
+    {
+        ret["level"]=Json::Value();
+    }
     return ret;
 }
 
@@ -1681,13 +1914,28 @@ bool Users::validateJsonForCreation(const Json::Value &pJson, std::string &err)
         if(!validJsonOfField(9, "last_login_at", pJson["last_login_at"], err, true))
             return false;
     }
+    if(pJson.isMember("salt"))
+    {
+        if(!validJsonOfField(10, "salt", pJson["salt"], err, true))
+            return false;
+    }
+    else
+    {
+        err="The salt column cannot be null";
+        return false;
+    }
+    if(pJson.isMember("level"))
+    {
+        if(!validJsonOfField(11, "level", pJson["level"], err, true))
+            return false;
+    }
     return true;
 }
 bool Users::validateMasqueradedJsonForCreation(const Json::Value &pJson,
                                                const std::vector<std::string> &pMasqueradingVector,
                                                std::string &err)
 {
-    if(pMasqueradingVector.size() != 10)
+    if(pMasqueradingVector.size() != 12)
     {
         err = "Bad masquerading vector";
         return false;
@@ -1793,6 +2041,27 @@ bool Users::validateMasqueradedJsonForCreation(const Json::Value &pJson,
                   return false;
           }
       }
+      if(!pMasqueradingVector[10].empty())
+      {
+          if(pJson.isMember(pMasqueradingVector[10]))
+          {
+              if(!validJsonOfField(10, pMasqueradingVector[10], pJson[pMasqueradingVector[10]], err, true))
+                  return false;
+          }
+        else
+        {
+            err="The " + pMasqueradingVector[10] + " column cannot be null";
+            return false;
+        }
+      }
+      if(!pMasqueradingVector[11].empty())
+      {
+          if(pJson.isMember(pMasqueradingVector[11]))
+          {
+              if(!validJsonOfField(11, pMasqueradingVector[11], pJson[pMasqueradingVector[11]], err, true))
+                  return false;
+          }
+      }
     }
     catch(const Json::LogicError &e)
     {
@@ -1858,13 +2127,23 @@ bool Users::validateJsonForUpdate(const Json::Value &pJson, std::string &err)
         if(!validJsonOfField(9, "last_login_at", pJson["last_login_at"], err, false))
             return false;
     }
+    if(pJson.isMember("salt"))
+    {
+        if(!validJsonOfField(10, "salt", pJson["salt"], err, false))
+            return false;
+    }
+    if(pJson.isMember("level"))
+    {
+        if(!validJsonOfField(11, "level", pJson["level"], err, false))
+            return false;
+    }
     return true;
 }
 bool Users::validateMasqueradedJsonForUpdate(const Json::Value &pJson,
                                              const std::vector<std::string> &pMasqueradingVector,
                                              std::string &err)
 {
-    if(pMasqueradingVector.size() != 10)
+    if(pMasqueradingVector.size() != 12)
     {
         err = "Bad masquerading vector";
         return false;
@@ -1923,6 +2202,16 @@ bool Users::validateMasqueradedJsonForUpdate(const Json::Value &pJson,
       if(!pMasqueradingVector[9].empty() && pJson.isMember(pMasqueradingVector[9]))
       {
           if(!validJsonOfField(9, pMasqueradingVector[9], pJson[pMasqueradingVector[9]], err, false))
+              return false;
+      }
+      if(!pMasqueradingVector[10].empty() && pJson.isMember(pMasqueradingVector[10]))
+      {
+          if(!validJsonOfField(10, pMasqueradingVector[10], pJson[pMasqueradingVector[10]], err, false))
+              return false;
+      }
+      if(!pMasqueradingVector[11].empty() && pJson.isMember(pMasqueradingVector[11]))
+      {
+          if(!validJsonOfField(11, pMasqueradingVector[11], pJson[pMasqueradingVector[11]], err, false))
               return false;
       }
     }
@@ -2087,6 +2376,37 @@ bool Users::validJsonOfField(size_t index,
                 return true;
             }
             if(!pJson.isString())
+            {
+                err="Type error in the "+fieldName+" field";
+                return false;
+            }
+            break;
+        case 10:
+            if(pJson.isNull())
+            {
+                err="The " + fieldName + " column cannot be null";
+                return false;
+            }
+            if(!pJson.isString())
+            {
+                err="Type error in the "+fieldName+" field";
+                return false;
+            }
+            if(pJson.isString() && drogon::utils::utf8Length(pJson.asCString()) > 64)
+            {
+                err="String length exceeds limit for the " +
+                    fieldName +
+                    " field (the maximum value is 64)";
+                return false;
+            }
+            break;
+        case 11:
+            if(pJson.isNull())
+            {
+                err="The " + fieldName + " column cannot be null";
+                return false;
+            }
+            if(!pJson.isInt())
             {
                 err="Type error in the "+fieldName+" field";
                 return false;

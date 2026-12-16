@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = -DHAS_YAML_CPP -DYAML_CPP_STATIC_DEFINE
 
-CXX_INCLUDES = -isystem /usr/include/jsoncpp
+CXX_INCLUDES = -I/home/lunisolar/cpp/FleaMarket/util/RabbitMq -isystem /usr/include/jsoncpp
 
 CXX_FLAGS = -std=c++17
 

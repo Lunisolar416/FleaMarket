@@ -154,6 +154,54 @@ __/models/Users.cc.s:
 	cd /home/lunisolar/cpp/FleaMarket/build && $(MAKE) $(MAKESILENT) -f AuthService/CMakeFiles/authservice.dir/build.make AuthService/CMakeFiles/authservice.dir/__/models/Users.cc.s
 .PHONY : __/models/Users.cc.s
 
+__/util/JwtHandle.o: __/util/JwtHandle.cc.o
+.PHONY : __/util/JwtHandle.o
+
+# target to build an object file
+__/util/JwtHandle.cc.o:
+	cd /home/lunisolar/cpp/FleaMarket/build && $(MAKE) $(MAKESILENT) -f AuthService/CMakeFiles/authservice.dir/build.make AuthService/CMakeFiles/authservice.dir/__/util/JwtHandle.cc.o
+.PHONY : __/util/JwtHandle.cc.o
+
+__/util/JwtHandle.i: __/util/JwtHandle.cc.i
+.PHONY : __/util/JwtHandle.i
+
+# target to preprocess a source file
+__/util/JwtHandle.cc.i:
+	cd /home/lunisolar/cpp/FleaMarket/build && $(MAKE) $(MAKESILENT) -f AuthService/CMakeFiles/authservice.dir/build.make AuthService/CMakeFiles/authservice.dir/__/util/JwtHandle.cc.i
+.PHONY : __/util/JwtHandle.cc.i
+
+__/util/JwtHandle.s: __/util/JwtHandle.cc.s
+.PHONY : __/util/JwtHandle.s
+
+# target to generate assembly for a file
+__/util/JwtHandle.cc.s:
+	cd /home/lunisolar/cpp/FleaMarket/build && $(MAKE) $(MAKESILENT) -f AuthService/CMakeFiles/authservice.dir/build.make AuthService/CMakeFiles/authservice.dir/__/util/JwtHandle.cc.s
+.PHONY : __/util/JwtHandle.cc.s
+
+__/util/RabbitMq/RabbitMQClient.o: __/util/RabbitMq/RabbitMQClient.cc.o
+.PHONY : __/util/RabbitMq/RabbitMQClient.o
+
+# target to build an object file
+__/util/RabbitMq/RabbitMQClient.cc.o:
+	cd /home/lunisolar/cpp/FleaMarket/build && $(MAKE) $(MAKESILENT) -f AuthService/CMakeFiles/authservice.dir/build.make AuthService/CMakeFiles/authservice.dir/__/util/RabbitMq/RabbitMQClient.cc.o
+.PHONY : __/util/RabbitMq/RabbitMQClient.cc.o
+
+__/util/RabbitMq/RabbitMQClient.i: __/util/RabbitMq/RabbitMQClient.cc.i
+.PHONY : __/util/RabbitMq/RabbitMQClient.i
+
+# target to preprocess a source file
+__/util/RabbitMq/RabbitMQClient.cc.i:
+	cd /home/lunisolar/cpp/FleaMarket/build && $(MAKE) $(MAKESILENT) -f AuthService/CMakeFiles/authservice.dir/build.make AuthService/CMakeFiles/authservice.dir/__/util/RabbitMq/RabbitMQClient.cc.i
+.PHONY : __/util/RabbitMq/RabbitMQClient.cc.i
+
+__/util/RabbitMq/RabbitMQClient.s: __/util/RabbitMq/RabbitMQClient.cc.s
+.PHONY : __/util/RabbitMq/RabbitMQClient.s
+
+# target to generate assembly for a file
+__/util/RabbitMq/RabbitMQClient.cc.s:
+	cd /home/lunisolar/cpp/FleaMarket/build && $(MAKE) $(MAKESILENT) -f AuthService/CMakeFiles/authservice.dir/build.make AuthService/CMakeFiles/authservice.dir/__/util/RabbitMq/RabbitMQClient.cc.s
+.PHONY : __/util/RabbitMq/RabbitMQClient.cc.s
+
 __/util/hash.o: __/util/hash.cc.o
 .PHONY : __/util/hash.o
 
@@ -201,6 +249,30 @@ src/AuthController.s: src/AuthController.cc.s
 src/AuthController.cc.s:
 	cd /home/lunisolar/cpp/FleaMarket/build && $(MAKE) $(MAKESILENT) -f AuthService/CMakeFiles/authservice.dir/build.make AuthService/CMakeFiles/authservice.dir/src/AuthController.cc.s
 .PHONY : src/AuthController.cc.s
+
+src/AuthPlugin.o: src/AuthPlugin.cc.o
+.PHONY : src/AuthPlugin.o
+
+# target to build an object file
+src/AuthPlugin.cc.o:
+	cd /home/lunisolar/cpp/FleaMarket/build && $(MAKE) $(MAKESILENT) -f AuthService/CMakeFiles/authservice.dir/build.make AuthService/CMakeFiles/authservice.dir/src/AuthPlugin.cc.o
+.PHONY : src/AuthPlugin.cc.o
+
+src/AuthPlugin.i: src/AuthPlugin.cc.i
+.PHONY : src/AuthPlugin.i
+
+# target to preprocess a source file
+src/AuthPlugin.cc.i:
+	cd /home/lunisolar/cpp/FleaMarket/build && $(MAKE) $(MAKESILENT) -f AuthService/CMakeFiles/authservice.dir/build.make AuthService/CMakeFiles/authservice.dir/src/AuthPlugin.cc.i
+.PHONY : src/AuthPlugin.cc.i
+
+src/AuthPlugin.s: src/AuthPlugin.cc.s
+.PHONY : src/AuthPlugin.s
+
+# target to generate assembly for a file
+src/AuthPlugin.cc.s:
+	cd /home/lunisolar/cpp/FleaMarket/build && $(MAKE) $(MAKESILENT) -f AuthService/CMakeFiles/authservice.dir/build.make AuthService/CMakeFiles/authservice.dir/src/AuthPlugin.cc.s
+.PHONY : src/AuthPlugin.cc.s
 
 src/AuthRepository.o: src/AuthRepository.cc.o
 .PHONY : src/AuthRepository.o
@@ -286,12 +358,21 @@ help:
 	@echo "... __/models/Users.o"
 	@echo "... __/models/Users.i"
 	@echo "... __/models/Users.s"
+	@echo "... __/util/JwtHandle.o"
+	@echo "... __/util/JwtHandle.i"
+	@echo "... __/util/JwtHandle.s"
+	@echo "... __/util/RabbitMq/RabbitMQClient.o"
+	@echo "... __/util/RabbitMq/RabbitMQClient.i"
+	@echo "... __/util/RabbitMq/RabbitMQClient.s"
 	@echo "... __/util/hash.o"
 	@echo "... __/util/hash.i"
 	@echo "... __/util/hash.s"
 	@echo "... src/AuthController.o"
 	@echo "... src/AuthController.i"
 	@echo "... src/AuthController.s"
+	@echo "... src/AuthPlugin.o"
+	@echo "... src/AuthPlugin.i"
+	@echo "... src/AuthPlugin.s"
 	@echo "... src/AuthRepository.o"
 	@echo "... src/AuthRepository.i"
 	@echo "... src/AuthRepository.s"

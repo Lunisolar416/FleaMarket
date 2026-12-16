@@ -1,0 +1,2 @@
+# Hashes of file build rules.
+589c067549085d9d15d23cde03e76370 generated/warehouse.pb.cc

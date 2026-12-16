@@ -125,10 +125,24 @@ AuthService/CMakeFiles/authservice.dir/src/AuthRepository.cc.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/authservice.dir/src/AuthRepository.cc.s"
 	cd /home/lunisolar/cpp/FleaMarket/build/AuthService && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/lunisolar/cpp/FleaMarket/AuthService/src/AuthRepository.cc -o CMakeFiles/authservice.dir/src/AuthRepository.cc.s
 
+AuthService/CMakeFiles/authservice.dir/src/AuthPlugin.cc.o: AuthService/CMakeFiles/authservice.dir/flags.make
+AuthService/CMakeFiles/authservice.dir/src/AuthPlugin.cc.o: /home/lunisolar/cpp/FleaMarket/AuthService/src/AuthPlugin.cc
+AuthService/CMakeFiles/authservice.dir/src/AuthPlugin.cc.o: AuthService/CMakeFiles/authservice.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/lunisolar/cpp/FleaMarket/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object AuthService/CMakeFiles/authservice.dir/src/AuthPlugin.cc.o"
+	cd /home/lunisolar/cpp/FleaMarket/build/AuthService && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT AuthService/CMakeFiles/authservice.dir/src/AuthPlugin.cc.o -MF CMakeFiles/authservice.dir/src/AuthPlugin.cc.o.d -o CMakeFiles/authservice.dir/src/AuthPlugin.cc.o -c /home/lunisolar/cpp/FleaMarket/AuthService/src/AuthPlugin.cc
+
+AuthService/CMakeFiles/authservice.dir/src/AuthPlugin.cc.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/authservice.dir/src/AuthPlugin.cc.i"
+	cd /home/lunisolar/cpp/FleaMarket/build/AuthService && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/lunisolar/cpp/FleaMarket/AuthService/src/AuthPlugin.cc > CMakeFiles/authservice.dir/src/AuthPlugin.cc.i
+
+AuthService/CMakeFiles/authservice.dir/src/AuthPlugin.cc.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/authservice.dir/src/AuthPlugin.cc.s"
+	cd /home/lunisolar/cpp/FleaMarket/build/AuthService && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/lunisolar/cpp/FleaMarket/AuthService/src/AuthPlugin.cc -o CMakeFiles/authservice.dir/src/AuthPlugin.cc.s
+
 AuthService/CMakeFiles/authservice.dir/__/models/Users.cc.o: AuthService/CMakeFiles/authservice.dir/flags.make
 AuthService/CMakeFiles/authservice.dir/__/models/Users.cc.o: /home/lunisolar/cpp/FleaMarket/models/Users.cc
 AuthService/CMakeFiles/authservice.dir/__/models/Users.cc.o: AuthService/CMakeFiles/authservice.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/lunisolar/cpp/FleaMarket/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object AuthService/CMakeFiles/authservice.dir/__/models/Users.cc.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/lunisolar/cpp/FleaMarket/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object AuthService/CMakeFiles/authservice.dir/__/models/Users.cc.o"
 	cd /home/lunisolar/cpp/FleaMarket/build/AuthService && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT AuthService/CMakeFiles/authservice.dir/__/models/Users.cc.o -MF CMakeFiles/authservice.dir/__/models/Users.cc.o.d -o CMakeFiles/authservice.dir/__/models/Users.cc.o -c /home/lunisolar/cpp/FleaMarket/models/Users.cc
 
 AuthService/CMakeFiles/authservice.dir/__/models/Users.cc.i: cmake_force
@@ -142,7 +156,7 @@ AuthService/CMakeFiles/authservice.dir/__/models/Users.cc.s: cmake_force
 AuthService/CMakeFiles/authservice.dir/__/util/hash.cc.o: AuthService/CMakeFiles/authservice.dir/flags.make
 AuthService/CMakeFiles/authservice.dir/__/util/hash.cc.o: /home/lunisolar/cpp/FleaMarket/util/hash.cc
 AuthService/CMakeFiles/authservice.dir/__/util/hash.cc.o: AuthService/CMakeFiles/authservice.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/lunisolar/cpp/FleaMarket/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object AuthService/CMakeFiles/authservice.dir/__/util/hash.cc.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/lunisolar/cpp/FleaMarket/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object AuthService/CMakeFiles/authservice.dir/__/util/hash.cc.o"
 	cd /home/lunisolar/cpp/FleaMarket/build/AuthService && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT AuthService/CMakeFiles/authservice.dir/__/util/hash.cc.o -MF CMakeFiles/authservice.dir/__/util/hash.cc.o.d -o CMakeFiles/authservice.dir/__/util/hash.cc.o -c /home/lunisolar/cpp/FleaMarket/util/hash.cc
 
 AuthService/CMakeFiles/authservice.dir/__/util/hash.cc.i: cmake_force
@@ -153,14 +167,45 @@ AuthService/CMakeFiles/authservice.dir/__/util/hash.cc.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/authservice.dir/__/util/hash.cc.s"
 	cd /home/lunisolar/cpp/FleaMarket/build/AuthService && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/lunisolar/cpp/FleaMarket/util/hash.cc -o CMakeFiles/authservice.dir/__/util/hash.cc.s
 
+AuthService/CMakeFiles/authservice.dir/__/util/JwtHandle.cc.o: AuthService/CMakeFiles/authservice.dir/flags.make
+AuthService/CMakeFiles/authservice.dir/__/util/JwtHandle.cc.o: /home/lunisolar/cpp/FleaMarket/util/JwtHandle.cc
+AuthService/CMakeFiles/authservice.dir/__/util/JwtHandle.cc.o: AuthService/CMakeFiles/authservice.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/lunisolar/cpp/FleaMarket/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object AuthService/CMakeFiles/authservice.dir/__/util/JwtHandle.cc.o"
+	cd /home/lunisolar/cpp/FleaMarket/build/AuthService && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT AuthService/CMakeFiles/authservice.dir/__/util/JwtHandle.cc.o -MF CMakeFiles/authservice.dir/__/util/JwtHandle.cc.o.d -o CMakeFiles/authservice.dir/__/util/JwtHandle.cc.o -c /home/lunisolar/cpp/FleaMarket/util/JwtHandle.cc
+
+AuthService/CMakeFiles/authservice.dir/__/util/JwtHandle.cc.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/authservice.dir/__/util/JwtHandle.cc.i"
+	cd /home/lunisolar/cpp/FleaMarket/build/AuthService && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/lunisolar/cpp/FleaMarket/util/JwtHandle.cc > CMakeFiles/authservice.dir/__/util/JwtHandle.cc.i
+
+AuthService/CMakeFiles/authservice.dir/__/util/JwtHandle.cc.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/authservice.dir/__/util/JwtHandle.cc.s"
+	cd /home/lunisolar/cpp/FleaMarket/build/AuthService && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/lunisolar/cpp/FleaMarket/util/JwtHandle.cc -o CMakeFiles/authservice.dir/__/util/JwtHandle.cc.s
+
+AuthService/CMakeFiles/authservice.dir/__/util/RabbitMq/RabbitMQClient.cc.o: AuthService/CMakeFiles/authservice.dir/flags.make
+AuthService/CMakeFiles/authservice.dir/__/util/RabbitMq/RabbitMQClient.cc.o: /home/lunisolar/cpp/FleaMarket/util/RabbitMq/RabbitMQClient.cc
+AuthService/CMakeFiles/authservice.dir/__/util/RabbitMq/RabbitMQClient.cc.o: AuthService/CMakeFiles/authservice.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/lunisolar/cpp/FleaMarket/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object AuthService/CMakeFiles/authservice.dir/__/util/RabbitMq/RabbitMQClient.cc.o"
+	cd /home/lunisolar/cpp/FleaMarket/build/AuthService && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT AuthService/CMakeFiles/authservice.dir/__/util/RabbitMq/RabbitMQClient.cc.o -MF CMakeFiles/authservice.dir/__/util/RabbitMq/RabbitMQClient.cc.o.d -o CMakeFiles/authservice.dir/__/util/RabbitMq/RabbitMQClient.cc.o -c /home/lunisolar/cpp/FleaMarket/util/RabbitMq/RabbitMQClient.cc
+
+AuthService/CMakeFiles/authservice.dir/__/util/RabbitMq/RabbitMQClient.cc.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/authservice.dir/__/util/RabbitMq/RabbitMQClient.cc.i"
+	cd /home/lunisolar/cpp/FleaMarket/build/AuthService && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/lunisolar/cpp/FleaMarket/util/RabbitMq/RabbitMQClient.cc > CMakeFiles/authservice.dir/__/util/RabbitMq/RabbitMQClient.cc.i
+
+AuthService/CMakeFiles/authservice.dir/__/util/RabbitMq/RabbitMQClient.cc.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/authservice.dir/__/util/RabbitMq/RabbitMQClient.cc.s"
+	cd /home/lunisolar/cpp/FleaMarket/build/AuthService && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/lunisolar/cpp/FleaMarket/util/RabbitMq/RabbitMQClient.cc -o CMakeFiles/authservice.dir/__/util/RabbitMq/RabbitMQClient.cc.s
+
 # Object files for target authservice
 authservice_OBJECTS = \
 "CMakeFiles/authservice.dir/src/main.cc.o" \
 "CMakeFiles/authservice.dir/src/AuthController.cc.o" \
 "CMakeFiles/authservice.dir/src/AuthService.cc.o" \
 "CMakeFiles/authservice.dir/src/AuthRepository.cc.o" \
+"CMakeFiles/authservice.dir/src/AuthPlugin.cc.o" \
 "CMakeFiles/authservice.dir/__/models/Users.cc.o" \
-"CMakeFiles/authservice.dir/__/util/hash.cc.o"
+"CMakeFiles/authservice.dir/__/util/hash.cc.o" \
+"CMakeFiles/authservice.dir/__/util/JwtHandle.cc.o" \
+"CMakeFiles/authservice.dir/__/util/RabbitMq/RabbitMQClient.cc.o"
 
 # External object files for target authservice
 authservice_EXTERNAL_OBJECTS =
@@ -169,10 +214,14 @@ AuthService/authservice: AuthService/CMakeFiles/authservice.dir/src/main.cc.o
 AuthService/authservice: AuthService/CMakeFiles/authservice.dir/src/AuthController.cc.o
 AuthService/authservice: AuthService/CMakeFiles/authservice.dir/src/AuthService.cc.o
 AuthService/authservice: AuthService/CMakeFiles/authservice.dir/src/AuthRepository.cc.o
+AuthService/authservice: AuthService/CMakeFiles/authservice.dir/src/AuthPlugin.cc.o
 AuthService/authservice: AuthService/CMakeFiles/authservice.dir/__/models/Users.cc.o
 AuthService/authservice: AuthService/CMakeFiles/authservice.dir/__/util/hash.cc.o
+AuthService/authservice: AuthService/CMakeFiles/authservice.dir/__/util/JwtHandle.cc.o
+AuthService/authservice: AuthService/CMakeFiles/authservice.dir/__/util/RabbitMq/RabbitMQClient.cc.o
 AuthService/authservice: AuthService/CMakeFiles/authservice.dir/build.make
 AuthService/authservice: /usr/local/lib/libdrogon.a
+AuthService/authservice: /usr/lib/x86_64-linux-gnu/libboost_system.so
 AuthService/authservice: /usr/local/lib/libtrantor.a
 AuthService/authservice: /usr/lib/x86_64-linux-gnu/libssl.so
 AuthService/authservice: /usr/lib/x86_64-linux-gnu/libcrypto.so
@@ -184,7 +233,7 @@ AuthService/authservice: /usr/lib/x86_64-linux-gnu/libpq.so
 AuthService/authservice: /usr/lib/x86_64-linux-gnu/libhiredis.so
 AuthService/authservice: /usr/local/lib/libz.so
 AuthService/authservice: AuthService/CMakeFiles/authservice.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/lunisolar/cpp/FleaMarket/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX executable authservice"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/lunisolar/cpp/FleaMarket/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Linking CXX executable authservice"
 	cd /home/lunisolar/cpp/FleaMarket/build/AuthService && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/authservice.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

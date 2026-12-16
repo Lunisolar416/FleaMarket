@@ -6,3 +6,9 @@
 /home/lunisolar/cpp/FleaMarket/build/AuthService/CMakeFiles/authservice.dir
 /home/lunisolar/cpp/FleaMarket/build/AuthService/CMakeFiles/edit_cache.dir
 /home/lunisolar/cpp/FleaMarket/build/AuthService/CMakeFiles/rebuild_cache.dir
+/home/lunisolar/cpp/FleaMarket/build/UserService/CMakeFiles/userservice.dir
+/home/lunisolar/cpp/FleaMarket/build/UserService/CMakeFiles/edit_cache.dir
+/home/lunisolar/cpp/FleaMarket/build/UserService/CMakeFiles/rebuild_cache.dir
+/home/lunisolar/cpp/FleaMarket/build/InventoryService/CMakeFiles/inventoryservice.dir
+/home/lunisolar/cpp/FleaMarket/build/InventoryService/CMakeFiles/edit_cache.dir
+/home/lunisolar/cpp/FleaMarket/build/InventoryService/CMakeFiles/rebuild_cache.dir

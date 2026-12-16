@@ -142,6 +142,32 @@ authservice/fast:
 	$(MAKE) $(MAKESILENT) -f AuthService/CMakeFiles/authservice.dir/build.make AuthService/CMakeFiles/authservice.dir/build
 .PHONY : authservice/fast
 
+#=============================================================================
+# Target rules for targets named userservice
+
+# Build rule for target.
+userservice: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 userservice
+.PHONY : userservice
+
+# fast build rule for target.
+userservice/fast:
+	$(MAKE) $(MAKESILENT) -f UserService/CMakeFiles/userservice.dir/build.make UserService/CMakeFiles/userservice.dir/build
+.PHONY : userservice/fast
+
+#=============================================================================
+# Target rules for targets named inventoryservice
+
+# Build rule for target.
+inventoryservice: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 inventoryservice
+.PHONY : inventoryservice
+
+# fast build rule for target.
+inventoryservice/fast:
+	$(MAKE) $(MAKESILENT) -f InventoryService/CMakeFiles/inventoryservice.dir/build.make InventoryService/CMakeFiles/inventoryservice.dir/build
+.PHONY : inventoryservice/fast
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -152,6 +178,8 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... authservice"
 	@echo "... gateway"
+	@echo "... inventoryservice"
+	@echo "... userservice"
 .PHONY : help
 
 

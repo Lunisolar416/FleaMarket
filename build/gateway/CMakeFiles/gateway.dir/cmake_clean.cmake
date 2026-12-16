@@ -1,4 +1,6 @@
 file(REMOVE_RECURSE
+  "CMakeFiles/gateway.dir/__/util/JwtHandle.cc.o"
+  "CMakeFiles/gateway.dir/__/util/JwtHandle.cc.o.d"
   "CMakeFiles/gateway.dir/src/GatewayController.cc.o"
   "CMakeFiles/gateway.dir/src/GatewayController.cc.o.d"
   "CMakeFiles/gateway.dir/src/main.cc.o"

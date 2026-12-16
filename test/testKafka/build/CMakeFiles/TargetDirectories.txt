@@ -1,0 +1,4 @@
+/home/lunisolar/cpp/FleaMarket/test/testKafka/build/CMakeFiles/kafka_producer.dir
+/home/lunisolar/cpp/FleaMarket/test/testKafka/build/CMakeFiles/kafka_consumer.dir
+/home/lunisolar/cpp/FleaMarket/test/testKafka/build/CMakeFiles/edit_cache.dir
+/home/lunisolar/cpp/FleaMarket/test/testKafka/build/CMakeFiles/rebuild_cache.dir

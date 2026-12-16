@@ -1530,140 +1530,56 @@
 ================================== -->
 
     <script>
-
         /*
-         * 页面加载时检查 token
-         *
-         * 如果用户已经登录：
-         *
-         *     /
-         *      ↓
-         *     /check_token
-         *      ↓
-         *     /mainpage
-         *
-         * 如果没有 token：
-         *
-         *     /
-         *      ↓
-         *     停留在当前首页
-         */
+             * 页面加载时检查登录状态
+             *
+             * 已登录 → 跳 mainpage.html
+             * 未登录 → 停留在落地页
+             *
+             * 注意：不再使用 /check_token，
+             *      改为请求 /api/user/profile，
+             *      由后端的 AuthFilter 统一判断 token。
+             */
 
         window.onload = function () {
-
-            const token = getCookie("token");
-
-            if (token) {
-
-                console.log(
-                    "Token found, checking validity..."
-                );
-
-                checkTokenValidity(token);
-
-            } else {
-
-                console.log(
-                    "No token found, please login or register."
-                );
-
-            }
+            checkLoginStatus();
         };
 
 
         /*
-         * 获取 Cookie
+         * 检查是否已登录
+         * - 200：已登录，跳主菜单
+         * - 401：未登录，留在落地页（什么都不做）
+         * - 其它错误：留在落地页
          */
+        async function checkLoginStatus() {
 
-        function getCookie(name) {
+            try {
 
-            const value =
-                `; ${document.cookie}`;
-
-            const parts =
-                value.split(`; ${name}=`);
-
-            if (parts.length === 2) {
-
-                return parts
-                    .pop()
-                    .split(";")
-                    .shift();
-
-            }
-
-            return null;
-        }
-
-
-        /*
-         * 检查 Token
-         */
-
-        function checkTokenValidity(token) {
-
-            console.log(
-                "Checking token validity..."
-            );
-
-            fetch("/check_token", {
-
-                method: "GET",
-
-                credentials: "include",
-
-                headers: {
-                    "Content-Type":
-                        "application/json"
-                }
-
-            })
-
-                .then(response => {
-
-                    console.log(
-                        "Response status:",
-                        response.status
-                    );
-
-                    return response.json();
-
-                })
-
-                .then(data => {
-
-                    console.log(
-                        "Token validity check response:",
-                        data
-                    );
-
-                    if (data.success) {
-
-                        window.location.href =
-                            "/mainpage.html";
-
-                    } else {
-
-                        console.log(
-                            "Token is invalid."
-                        );
-
+                const res = await fetch("/api/user/profile", {
+                    method: "GET",
+                    credentials: "include",
+                    headers: {
+                        "Content-Type": "application/json",
+                        // 兼容 localStorage 方案
+                        "Authorization": "Bearer " + (localStorage.getItem("token") || "")
                     }
-
-                })
-
-                .catch(error => {
-
-                    console.error(
-                        "Error checking token:",
-                        error
-                    );
-
                 });
 
+                if (res.ok) {
+                    // token 有效 → 直接进入主菜单
+                    window.location.replace("/mainpage.html");
+                }
+
+                // 401 或其它：保持当前页面
+                // 不打印错误，避免控制台噪音
+
+            }
+            catch (err) {
+                // 网络错误：保持当前页面
+                console.warn("登录状态检查失败:", err);
+            }
         }
-
-
         /*
          * 搜索按钮
          *
@@ -1690,7 +1606,6 @@
         }
 
     </script>
-    ```
 
 </body>
 

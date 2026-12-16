@@ -1,0 +1,5 @@
+/home/lunisolar/cpp/FleaMarket/test/testGrpc/build/CMakeFiles/warehouse_proto.dir
+/home/lunisolar/cpp/FleaMarket/test/testGrpc/build/CMakeFiles/warehouse_server.dir
+/home/lunisolar/cpp/FleaMarket/test/testGrpc/build/CMakeFiles/auth_client.dir
+/home/lunisolar/cpp/FleaMarket/test/testGrpc/build/CMakeFiles/edit_cache.dir
+/home/lunisolar/cpp/FleaMarket/test/testGrpc/build/CMakeFiles/rebuild_cache.dir

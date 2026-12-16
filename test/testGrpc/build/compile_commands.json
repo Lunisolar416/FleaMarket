@@ -1,0 +1,26 @@
+[
+{
+  "directory": "/home/lunisolar/cpp/FleaMarket/test/testGrpc/build",
+  "command": "/usr/bin/c++  -I/home/lunisolar/cpp/FleaMarket/test/testGrpc/build/generated -std=gnu++17 -o CMakeFiles/warehouse_proto.dir/generated/warehouse.pb.cc.o -c /home/lunisolar/cpp/FleaMarket/test/testGrpc/build/generated/warehouse.pb.cc",
+  "file": "/home/lunisolar/cpp/FleaMarket/test/testGrpc/build/generated/warehouse.pb.cc",
+  "output": "CMakeFiles/warehouse_proto.dir/generated/warehouse.pb.cc.o"
+},
+{
+  "directory": "/home/lunisolar/cpp/FleaMarket/test/testGrpc/build",
+  "command": "/usr/bin/c++  -I/home/lunisolar/cpp/FleaMarket/test/testGrpc/build/generated -std=gnu++17 -o CMakeFiles/warehouse_proto.dir/generated/warehouse.grpc.pb.cc.o -c /home/lunisolar/cpp/FleaMarket/test/testGrpc/build/generated/warehouse.grpc.pb.cc",
+  "file": "/home/lunisolar/cpp/FleaMarket/test/testGrpc/build/generated/warehouse.grpc.pb.cc",
+  "output": "CMakeFiles/warehouse_proto.dir/generated/warehouse.grpc.pb.cc.o"
+},
+{
+  "directory": "/home/lunisolar/cpp/FleaMarket/test/testGrpc/build",
+  "command": "/usr/bin/c++  -I/home/lunisolar/cpp/FleaMarket/test/testGrpc/build/generated -std=gnu++17 -o CMakeFiles/warehouse_server.dir/server.cpp.o -c /home/lunisolar/cpp/FleaMarket/test/testGrpc/server.cpp",
+  "file": "/home/lunisolar/cpp/FleaMarket/test/testGrpc/server.cpp",
+  "output": "CMakeFiles/warehouse_server.dir/server.cpp.o"
+},
+{
+  "directory": "/home/lunisolar/cpp/FleaMarket/test/testGrpc/build",
+  "command": "/usr/bin/c++  -I/home/lunisolar/cpp/FleaMarket/test/testGrpc/build/generated -std=gnu++17 -o CMakeFiles/auth_client.dir/client.cpp.o -c /home/lunisolar/cpp/FleaMarket/test/testGrpc/client.cpp",
+  "file": "/home/lunisolar/cpp/FleaMarket/test/testGrpc/client.cpp",
+  "output": "CMakeFiles/auth_client.dir/client.cpp.o"
+}
+]

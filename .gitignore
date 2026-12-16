@@ -1,0 +1,20 @@
+# ---- 构建产物 ----
+build/
+cmake-build-*/
+*.o
+*.a
+*.so
+
+# ---- 本地配置：数据库密码、SMTP 授权码、JWT 密钥都在里面 ----
+config/*.json
+!config/*.example.json
+
+# ---- 运行产物 ----
+*.log
+uploads/
+.cache/
+
+# ---- IDE ----
+.vscode/
+.idea/
+*.swp

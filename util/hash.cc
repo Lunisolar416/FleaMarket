@@ -5,8 +5,9 @@ std::string bytesToHex(const unsigned char* bytes, size_t len)
     std::stringstream ss;
     for (size_t i = 0; i < len; ++i)
     {
-        ss << std::hex << std::setw(2) << std::setfill('0') << (int)bytes[i];
+        ss << std::hex << std::setw(2) << std::setfill('0') << (int) bytes[i];
     }
+    std::cout << "enter :" << ss.str() << std::endl;
     return ss.str();
 }
 
@@ -49,7 +50,6 @@ std::string sha256(const std::string& input)
     }
 
     EVP_MD_CTX_free(ctx);
-
     return bytesToHex(hash, hashLen);
 }
 

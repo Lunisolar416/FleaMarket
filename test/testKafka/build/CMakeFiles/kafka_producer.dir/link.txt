@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/kafka_producer.dir/producer.cc.o -o kafka_producer  -Wl,-rpath,/usr/local/lib /usr/local/lib/librdkafka++.so 

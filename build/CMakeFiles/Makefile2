@@ -65,16 +65,22 @@ CMAKE_BINARY_DIR = /home/lunisolar/cpp/FleaMarket/build
 # The main recursive "all" target.
 all: gateway/all
 all: AuthService/all
+all: UserService/all
+all: InventoryService/all
 .PHONY : all
 
 # The main recursive "preinstall" target.
 preinstall: gateway/preinstall
 preinstall: AuthService/preinstall
+preinstall: UserService/preinstall
+preinstall: InventoryService/preinstall
 .PHONY : preinstall
 
 # The main recursive "clean" target.
 clean: gateway/clean
 clean: AuthService/clean
+clean: UserService/clean
+clean: InventoryService/clean
 .PHONY : clean
 
 #=============================================================================
@@ -91,6 +97,36 @@ AuthService/preinstall:
 # Recursive "clean" directory target.
 AuthService/clean: AuthService/CMakeFiles/authservice.dir/clean
 .PHONY : AuthService/clean
+
+#=============================================================================
+# Directory level rules for directory InventoryService
+
+# Recursive "all" directory target.
+InventoryService/all: InventoryService/CMakeFiles/inventoryservice.dir/all
+.PHONY : InventoryService/all
+
+# Recursive "preinstall" directory target.
+InventoryService/preinstall:
+.PHONY : InventoryService/preinstall
+
+# Recursive "clean" directory target.
+InventoryService/clean: InventoryService/CMakeFiles/inventoryservice.dir/clean
+.PHONY : InventoryService/clean
+
+#=============================================================================
+# Directory level rules for directory UserService
+
+# Recursive "all" directory target.
+UserService/all: UserService/CMakeFiles/userservice.dir/all
+.PHONY : UserService/all
+
+# Recursive "preinstall" directory target.
+UserService/preinstall:
+.PHONY : UserService/preinstall
+
+# Recursive "clean" directory target.
+UserService/clean: UserService/CMakeFiles/userservice.dir/clean
+.PHONY : UserService/clean
 
 #=============================================================================
 # Directory level rules for directory gateway
@@ -114,12 +150,12 @@ gateway/clean: gateway/CMakeFiles/gateway.dir/clean
 gateway/CMakeFiles/gateway.dir/all:
 	$(MAKE) $(MAKESILENT) -f gateway/CMakeFiles/gateway.dir/build.make gateway/CMakeFiles/gateway.dir/depend
 	$(MAKE) $(MAKESILENT) -f gateway/CMakeFiles/gateway.dir/build.make gateway/CMakeFiles/gateway.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/lunisolar/cpp/FleaMarket/build/CMakeFiles --progress-num=8,9,10 "Built target gateway"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/lunisolar/cpp/FleaMarket/build/CMakeFiles --progress-num=11,12,13,14 "Built target gateway"
 .PHONY : gateway/CMakeFiles/gateway.dir/all
 
 # Build rule for subdir invocation for target.
 gateway/CMakeFiles/gateway.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/lunisolar/cpp/FleaMarket/build/CMakeFiles 3
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/lunisolar/cpp/FleaMarket/build/CMakeFiles 4
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 gateway/CMakeFiles/gateway.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/lunisolar/cpp/FleaMarket/build/CMakeFiles 0
 .PHONY : gateway/CMakeFiles/gateway.dir/rule
@@ -140,12 +176,12 @@ gateway/CMakeFiles/gateway.dir/clean:
 AuthService/CMakeFiles/authservice.dir/all:
 	$(MAKE) $(MAKESILENT) -f AuthService/CMakeFiles/authservice.dir/build.make AuthService/CMakeFiles/authservice.dir/depend
 	$(MAKE) $(MAKESILENT) -f AuthService/CMakeFiles/authservice.dir/build.make AuthService/CMakeFiles/authservice.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/lunisolar/cpp/FleaMarket/build/CMakeFiles --progress-num=1,2,3,4,5,6,7 "Built target authservice"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/lunisolar/cpp/FleaMarket/build/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10 "Built target authservice"
 .PHONY : AuthService/CMakeFiles/authservice.dir/all
 
 # Build rule for subdir invocation for target.
 AuthService/CMakeFiles/authservice.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/lunisolar/cpp/FleaMarket/build/CMakeFiles 7
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/lunisolar/cpp/FleaMarket/build/CMakeFiles 10
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 AuthService/CMakeFiles/authservice.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/lunisolar/cpp/FleaMarket/build/CMakeFiles 0
 .PHONY : AuthService/CMakeFiles/authservice.dir/rule
@@ -158,6 +194,58 @@ authservice: AuthService/CMakeFiles/authservice.dir/rule
 AuthService/CMakeFiles/authservice.dir/clean:
 	$(MAKE) $(MAKESILENT) -f AuthService/CMakeFiles/authservice.dir/build.make AuthService/CMakeFiles/authservice.dir/clean
 .PHONY : AuthService/CMakeFiles/authservice.dir/clean
+
+#=============================================================================
+# Target rules for target UserService/CMakeFiles/userservice.dir
+
+# All Build rule for target.
+UserService/CMakeFiles/userservice.dir/all:
+	$(MAKE) $(MAKESILENT) -f UserService/CMakeFiles/userservice.dir/build.make UserService/CMakeFiles/userservice.dir/depend
+	$(MAKE) $(MAKESILENT) -f UserService/CMakeFiles/userservice.dir/build.make UserService/CMakeFiles/userservice.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/lunisolar/cpp/FleaMarket/build/CMakeFiles --progress-num=26,27,28,29,30,31,32,33 "Built target userservice"
+.PHONY : UserService/CMakeFiles/userservice.dir/all
+
+# Build rule for subdir invocation for target.
+UserService/CMakeFiles/userservice.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/lunisolar/cpp/FleaMarket/build/CMakeFiles 8
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 UserService/CMakeFiles/userservice.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/lunisolar/cpp/FleaMarket/build/CMakeFiles 0
+.PHONY : UserService/CMakeFiles/userservice.dir/rule
+
+# Convenience name for target.
+userservice: UserService/CMakeFiles/userservice.dir/rule
+.PHONY : userservice
+
+# clean rule for target.
+UserService/CMakeFiles/userservice.dir/clean:
+	$(MAKE) $(MAKESILENT) -f UserService/CMakeFiles/userservice.dir/build.make UserService/CMakeFiles/userservice.dir/clean
+.PHONY : UserService/CMakeFiles/userservice.dir/clean
+
+#=============================================================================
+# Target rules for target InventoryService/CMakeFiles/inventoryservice.dir
+
+# All Build rule for target.
+InventoryService/CMakeFiles/inventoryservice.dir/all:
+	$(MAKE) $(MAKESILENT) -f InventoryService/CMakeFiles/inventoryservice.dir/build.make InventoryService/CMakeFiles/inventoryservice.dir/depend
+	$(MAKE) $(MAKESILENT) -f InventoryService/CMakeFiles/inventoryservice.dir/build.make InventoryService/CMakeFiles/inventoryservice.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/lunisolar/cpp/FleaMarket/build/CMakeFiles --progress-num=15,16,17,18,19,20,21,22,23,24,25 "Built target inventoryservice"
+.PHONY : InventoryService/CMakeFiles/inventoryservice.dir/all
+
+# Build rule for subdir invocation for target.
+InventoryService/CMakeFiles/inventoryservice.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/lunisolar/cpp/FleaMarket/build/CMakeFiles 11
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 InventoryService/CMakeFiles/inventoryservice.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/lunisolar/cpp/FleaMarket/build/CMakeFiles 0
+.PHONY : InventoryService/CMakeFiles/inventoryservice.dir/rule
+
+# Convenience name for target.
+inventoryservice: InventoryService/CMakeFiles/inventoryservice.dir/rule
+.PHONY : inventoryservice
+
+# clean rule for target.
+InventoryService/CMakeFiles/inventoryservice.dir/clean:
+	$(MAKE) $(MAKESILENT) -f InventoryService/CMakeFiles/inventoryservice.dir/build.make InventoryService/CMakeFiles/inventoryservice.dir/clean
+.PHONY : InventoryService/CMakeFiles/inventoryservice.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

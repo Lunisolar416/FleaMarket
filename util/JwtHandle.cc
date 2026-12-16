@@ -1,9 +1,26 @@
 #include "JwtHandle.h"
 #include <jwt-cpp/jwt.h>
 
+#include <cstdlib>
 #include <iostream>
-const std::string JwtHandler::SECRET_KEY = "lunisolar string token key";
-std::string JwtHandler::generateToken(int userId)
+#include <stdexcept>
+namespace
+{
+// 生产环境必须用环境变量覆盖：export FLEA_JWT_SECRET=...（>=32 字节随机值）
+// 这里的默认值只是开发用，绝不要带到线上
+std::string resolveJwtSecret()
+{
+    const char* env = std::getenv("FLEA_JWT_SECRET");
+    if (env != nullptr && *env != '\0')
+    {
+        return std::string(env);
+    }
+    return std::string("lunisolar string token key");
+}
+}  // namespace
+
+const std::string JwtHandler::SECRET_KEY = resolveJwtSecret();
+std::string JwtHandler::generateToken(uint64_t userId)
 {
     return jwt::create()
         .set_issuer("lunisolar")
@@ -13,7 +30,7 @@ std::string JwtHandler::generateToken(int userId)
         .sign(jwt::algorithm::hs256{SECRET_KEY});
 }
 
-int JwtHandler::getUserId(const std::string& token)
+uint64_t JwtHandler::getUserId(const std::string& token)
 {
     try
     {
@@ -21,14 +38,14 @@ int JwtHandler::getUserId(const std::string& token)
 
         jwt::verify().allow_algorithm(jwt::algorithm::hs256{SECRET_KEY}).with_issuer("lunisolar").verify(decoded_token);
 
-        return std::stoi(decoded_token.get_payload_claim("sub").as_string());
+        return static_cast<uint64_t>(
+            std::stoull(decoded_token.get_payload_claim("sub").as_string()));
     }
     catch (const std::exception& e)
     {
-        std::cerr << "Token expired: " << e.what() << std::endl;
+        // 必须抛出去：调用方靠这个异常回 401。吞掉会变成 404，前端就不会跳登录页
+        throw std::runtime_error(std::string("invalid token: ") + e.what());
     }
-
-    return -1;
 }
 
 bool JwtHandler::isValidToken(const std::string& token)

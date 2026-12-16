@@ -332,4 +332,5 @@ gateway/CMakeFiles/gateway.dir/src/GatewayController.cc.o: \
  /usr/local/include/drogon/utils/monitoring/Metric.h \
  /usr/local/include/drogon/IntranetIpFilter.h \
  /usr/local/include/drogon/LocalHostFilter.h \
- /usr/local/include/drogon/IOThreadStorage.h
+ /usr/local/include/drogon/IOThreadStorage.h \
+ /home/lunisolar/cpp/FleaMarket/gateway/src/../../util/JwtHandle.h

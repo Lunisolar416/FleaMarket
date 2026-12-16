@@ -6,6 +6,13 @@
 #include <drogon/HttpTypes.h>
 #include <drogon/drogon.h>
 
+class AuthFilter : public drogon::HttpFilter<AuthFilter>
+{
+  public:
+    void doFilter(const drogon::HttpRequestPtr& req, drogon::FilterCallback&& fcb,
+                  drogon::FilterChainCallback&& fccb) override;
+};
+
 class GatewayController : public drogon::HttpController<GatewayController>
 {
   public:
@@ -34,23 +41,48 @@ class GatewayController : public drogon::HttpController<GatewayController>
     };取消手动注册路由*/
     METHOD_LIST_BEGIN;
 
-    // 用户相关
+    // Auth
     ADD_METHOD_TO(GatewayController::registerGateway, "/api/register", drogon::Post);
     ADD_METHOD_TO(GatewayController::loginGateway, "/api/login", drogon::Post);
-    ADD_METHOD_TO(GatewayController::checkToken, "/api/check_token", drogon::Get);
+    /*
+    被authfilter取代
+    ADD_METHOD_TO(GatewayController::checkToken, "/api/check_token", drogon::Get);*/
     ADD_METHOD_TO(GatewayController::logout, "/api/logout", drogon::Post);
+
+    // user
+    ADD_METHOD_TO(GatewayController::getUserInfo, "/api/user/profile", drogon::Get, "AuthFilter");
+    ADD_METHOD_TO(GatewayController::updateUserInfo, "/api/user/profile", drogon::Patch, "AuthFilter");
+    ADD_METHOD_TO(GatewayController::changeUserPassword, "/api/user/change-password", drogon::Post,
+                  "AuthFilter");
+
+    // inventory
+    ADD_METHOD_TO(GatewayController::getInventory, "/api/inventory", drogon::Get, "AuthFilter");
+    // market
 
     METHOD_LIST_END;
 
   private:
+    // AUTH
     void registerGateway(const drogon::HttpRequestPtr& req,
                          std::function<void(const drogon::HttpResponsePtr&)>&& callback);
     void loginGateway(const drogon::HttpRequestPtr& req,
                       std::function<void(const drogon::HttpResponsePtr&)>&& callback);
-    void checkToken(const drogon::HttpRequestPtr& req,
-                    std::function<void(const drogon::HttpResponsePtr&)>&& callback);
+    /*void checkToken(const drogon::HttpRequestPtr& req,
+                    std::function<void(const drogon::HttpResponsePtr&)>&& callback);*/
     void logout(const drogon::HttpRequestPtr& req,
                 std::function<void(const drogon::HttpResponsePtr&)>&& callback);
+
+    // USER
+    void getUserInfo(const drogon::HttpRequestPtr& req,
+                     std::function<void(const drogon::HttpResponsePtr&)>&& callback);
+    void updateUserInfo(const drogon::HttpRequestPtr& req,
+                        std::function<void(const drogon::HttpResponsePtr&)>&& callback);
+    void changeUserPassword(const drogon::HttpRequestPtr& req,
+                            std::function<void(const drogon::HttpResponsePtr&)>&& callback);
+
+    // INVENTORY
+    void getInventory(const drogon::HttpRequestPtr& req,
+                      std::function<void(const drogon::HttpResponsePtr&)>&& callback);
 };
 
 #endif

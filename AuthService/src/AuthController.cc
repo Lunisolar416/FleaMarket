@@ -1,6 +1,7 @@
 #include "../include/AuthController.h"
 #include "../include/AuthService.h"
 #include <drogon/HttpResponse.h>
+#include <drogon/HttpTypes.h>
 #include <json/value.h>
 
 /*
@@ -24,7 +25,8 @@ void AuthController::handleRegister(const drogon::HttpRequestPtr& req,
         callback(resp);
         return;
     }
-    std::cout << "Received registration request: " << json->toStyledString() << std::endl;
+    // 不打印请求体：里面有明文密码
+    LOG_INFO << "register request: username=" << (*json)["username"].asString();
     // 检查是否合法
     if (!json->isMember("username") || !json->isMember("email") || !json->isMember("password") ||
         !json->isMember("nickname"))
@@ -84,30 +86,31 @@ void AuthController::handlelogin(const drogon::HttpRequestPtr& req,
         callback(resp);
         return;
     }
-    std::cout << "Received login request: " << json->toStyledString() << std::endl;
+    // 不打印请求体：里面有明文密码
+    LOG_INFO << "login request received";
     // 检测是否为空
     auto username = (*json)["username"].asString();
     auto password = (*json)["password"].asString();
-
+    std::string token = "";
     // 登录
-    LoginResult loginResult = m_userService.loginUser(username, password);
+    LoginResult loginResult = m_userService.loginUser(username, password, token);
+    // 不打印 token：日志泄露等于凭证泄露
 
     Json::Value result;
     result["result"] = loginResult == LoginResult::Success ? "success" : "error";
     result["message"] = m_userService.getLoginMessage(loginResult);
-    auto resp = drogon::HttpResponse::newHttpJsonResponse(result);
+
+    drogon::HttpStatusCode code;
     if (loginResult == LoginResult::Success)
     {
-        resp->setStatusCode(drogon::k200OK);
+        result["token"] = token;
+        code = drogon::k200OK;
     }
     else
     {
-        resp->setStatusCode(drogon::k400BadRequest);
+        code = drogon::k400BadRequest;
     }
+    auto resp = drogon::HttpResponse::newHttpJsonResponse(result);
+    resp->setStatusCode(code);
     callback(resp);
-}
-void AuthController::handleCheckToken(
-    const drogon::HttpRequestPtr& req,
-    std::function<void(const drogon::HttpResponsePtr&)>&& callback)
-{
 }

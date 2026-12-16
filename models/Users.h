@@ -54,6 +54,8 @@ class Users
         static const std::string _created_at;
         static const std::string _updated_at;
         static const std::string _last_login_at;
+        static const std::string _salt;
+        static const std::string _level;
     };
 
     static const int primaryKeyNumber;
@@ -192,8 +194,25 @@ class Users
     void setLastLoginAt(const ::trantor::Date &pLastLoginAt) noexcept;
     void setLastLoginAtToNull() noexcept;
 
+    /**  For column salt  */
+    ///Get the value of the column salt, returns the default value if the column is null
+    const std::string &getValueOfSalt() const noexcept;
+    ///Return a shared_ptr object pointing to the column const value, or an empty shared_ptr object if the column is null
+    const std::shared_ptr<std::string> &getSalt() const noexcept;
+    ///Set the value of the column salt
+    void setSalt(const std::string &pSalt) noexcept;
+    void setSalt(std::string &&pSalt) noexcept;
 
-    static size_t getColumnNumber() noexcept {  return 10;  }
+    /**  For column level  */
+    ///Get the value of the column level, returns the default value if the column is null
+    const int32_t &getValueOfLevel() const noexcept;
+    ///Return a shared_ptr object pointing to the column const value, or an empty shared_ptr object if the column is null
+    const std::shared_ptr<int32_t> &getLevel() const noexcept;
+    ///Set the value of the column level
+    void setLevel(const int32_t &pLevel) noexcept;
+
+
+    static size_t getColumnNumber() noexcept {  return 12;  }
     static const std::string &getColumnName(size_t index) noexcept(false);
 
     Json::Value toJson() const;
@@ -225,6 +244,8 @@ class Users
     std::shared_ptr<::trantor::Date> createdAt_;
     std::shared_ptr<::trantor::Date> updatedAt_;
     std::shared_ptr<::trantor::Date> lastLoginAt_;
+    std::shared_ptr<std::string> salt_;
+    std::shared_ptr<int32_t> level_;
     struct MetaData
     {
         const std::string colName_;
@@ -236,7 +257,7 @@ class Users
         const bool notNull_;
     };
     static const std::vector<MetaData> metaData_;
-    bool dirtyFlag_[10]={ false };
+    bool dirtyFlag_[12]={ false };
   public:
     static const std::string &sqlForFindingByPrimaryKey()
     {
@@ -303,6 +324,17 @@ class Users
         {
             sql += "last_login_at,";
             ++parametersCount;
+        }
+        if(dirtyFlag_[10])
+        {
+            sql += "salt,";
+            ++parametersCount;
+        }
+        sql += "level,";
+        ++parametersCount;
+        if(!dirtyFlag_[11])
+        {
+            needSelection=true;
         }
         needSelection=true;
         if(parametersCount > 0)
@@ -373,6 +405,20 @@ class Users
         {
             n = snprintf(placeholderStr,sizeof(placeholderStr),"$%d,",placeholder++);
             sql.append(placeholderStr, n);
+        }
+        if(dirtyFlag_[10])
+        {
+            n = snprintf(placeholderStr,sizeof(placeholderStr),"$%d,",placeholder++);
+            sql.append(placeholderStr, n);
+        }
+        if(dirtyFlag_[11])
+        {
+            n = snprintf(placeholderStr,sizeof(placeholderStr),"$%d,",placeholder++);
+            sql.append(placeholderStr, n);
+        }
+        else
+        {
+            sql +="default,";
         }
         if(parametersCount > 0)
         {

@@ -2,9 +2,10 @@
 #include <drogon/drogon.h>
 int main()
 {
-    drogon::app()
-        .loadConfigFile("/home/lunisolar/cpp/FleaMarket/config/config.json")
-        .addListener("127.0.0.1", 9001)
-        .run();
+    for (const auto& name : drogon::DrClassMap::getAllClassName())
+    {
+        std::cout << "[Registered Class] " << name << '\n';
+    }
+    drogon::app().loadConfigFile("/home/lunisolar/cpp/FleaMarket/config/auth_config.json").run();
     return 0;
 }

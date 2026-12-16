@@ -1,831 +1,1438 @@
 <!DOCTYPE html>
+
 <html lang="zh-CN">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Aurora | 主菜单</title>
 
     <!-- 防止退出后浏览器后退看到缓存页面 -->
+
     <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+
     <meta http-equiv="Pragma" content="no-cache">
+
     <meta http-equiv="Expires" content="0">
 
     <style>
         :root {
+
             --primary-color: #6C5CE7;
+
             --secondary-color: #A8A4FF;
+
             --accent-color: #00C2CB;
 
             --bg-color: #0d0f13;
+
             --panel-color: #15181e;
+
             --panel-light: #1c2027;
 
             --border-color: #2c3038;
+
             --border-light: #393e48;
 
             --text-color: #e8e9ed;
+
             --text-secondary: #8d929d;
+
             --text-dark: #5e636d;
 
             --success-color: #58c985;
+
             --warning-color: #d8aa55;
+
             --danger-color: #d65c68;
 
             --rouble-color: #c9a24b;
+
         }
 
         * {
+
             margin: 0;
+
             padding: 0;
+
             box-sizing: border-box;
+
         }
 
         body {
+
             font-family: "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+
             min-height: 100vh;
+
             color: var(--text-color);
+
             background: var(--bg-color);
+
             display: flex;
+
             flex-direction: column;
+
             overflow-x: hidden;
+
         }
 
         /* ==========================
+
            背景
+
         ========================== */
-        body::before {
+
+        bod&#x79;
+
+        ::before {
+
             content: "";
+
             position: fixed;
+
             inset: 0;
+
             pointer-events: none;
+
             background:
+
                 radial-gradient(circle at 15% 25%,
+
                     rgba(108, 92, 231, 0.12),
+
                     transparent 34%),
+
                 radial-gradient(circle at 85% 75%,
+
                     rgba(0, 194, 203, 0.08),
+
                     transparent 32%);
+
             z-index: -3;
+
         }
 
-        body::after {
+        bod&#x79;
+
+        ::after {
+
             content: "";
+
             position: fixed;
+
             inset: 0;
+
             pointer-events: none;
+
             opacity: 0.16;
+
             background-image:
+
                 linear-gradient(rgba(255, 255, 255, 0.025) 1px,
+
                     transparent 1px),
+
                 linear-gradient(90deg,
+
                     rgba(255, 255, 255, 0.025) 1px,
+
                     transparent 1px);
+
             background-size: 40px 40px;
+
             z-index: -2;
+
         }
 
         /* ==========================
+
            顶部导航栏
+
         ========================== */
+
         .navbar {
+
             height: 72px;
+
             padding: 0 5%;
+
             display: flex;
+
             align-items: center;
+
             border-bottom: 1px solid var(--border-color);
+
             background: rgba(13, 15, 19, 0.92);
+
             backdrop-filter: blur(14px);
+
             position: sticky;
+
             top: 0;
+
             z-index: 100;
+
         }
 
         .logo {
+
             display: flex;
+
             align-items: center;
+
             gap: 12px;
+
         }
 
         .logo-mark {
+
             width: 38px;
+
             height: 38px;
+
             display: flex;
+
             justify-content: center;
+
             align-items: center;
+
             border-radius: 6px;
+
             color: white;
+
             font-size: 17px;
+
             font-weight: 800;
+
             background: linear-gradient(135deg,
+
                     var(--primary-color),
+
                     var(--accent-color));
+
             box-shadow: 0 0 18px rgba(108, 92, 231, 0.22);
+
         }
 
         .logo h1 {
+
             font-size: 19px;
+
             letter-spacing: 2px;
+
             font-weight: 700;
+
             background: linear-gradient(90deg,
+
                     var(--secondary-color),
+
                     var(--accent-color));
+
             -webkit-background-clip: text;
+
             background-clip: text;
+
             -webkit-text-fill-color: transparent;
+
         }
 
         /* ==========================
+
            右侧：余额 + 用户
+
         ========================== */
+
         .nav-right {
+
             margin-left: auto;
+
             display: flex;
+
             align-items: center;
+
             gap: 22px;
+
         }
 
         /* 卢布余额 */
+
         .balance {
+
             display: flex;
+
             align-items: center;
+
             gap: 10px;
+
             padding: 7px 16px;
+
             border: 1px solid rgba(201, 162, 75, 0.35);
+
             background: rgba(201, 162, 75, 0.06);
+
         }
 
         .balance-icon {
+
             width: 22px;
+
             height: 22px;
+
             display: flex;
+
             align-items: center;
+
             justify-content: center;
+
             border-radius: 50%;
+
             font-size: 11px;
+
             font-weight: 800;
+
             color: #1a1408;
+
             background: linear-gradient(135deg, #e0bb63, #a8812f);
+
             box-shadow: 0 0 10px rgba(201, 162, 75, 0.35);
+
         }
 
         .balance-value {
+
             font-size: 15px;
+
             font-weight: 700;
+
             letter-spacing: 0.5px;
+
             color: var(--rouble-color);
+
             font-variant-numeric: tabular-nums;
+
         }
 
         /* 用户信息 */
+
         .user-box {
+
             display: flex;
+
             align-items: center;
+
             gap: 11px;
+
             padding-left: 22px;
+
             border-left: 1px solid var(--border-color);
+
         }
 
         .avatar {
+
             width: 38px;
+
             height: 38px;
+
             display: flex;
+
             align-items: center;
+
             justify-content: center;
+
             border-radius: 6px;
+
             font-size: 15px;
+
             font-weight: 700;
+
             color: white;
+
             background: linear-gradient(135deg,
+
                     var(--primary-color),
+
                     #5849c5);
+
             border: 1px solid var(--border-light);
+
         }
 
         .user-meta {
+
             display: flex;
+
             flex-direction: column;
+
             gap: 2px;
+
         }
 
         .user-nickname {
+
             font-size: 13px;
+
             font-weight: 600;
+
             letter-spacing: 0.3px;
+
         }
 
         .user-level {
+
             font-size: 9px;
+
             letter-spacing: 1.5px;
+
             color: var(--text-dark);
+
         }
 
-        .logout-btn {
-            margin-left: 6px;
-            width: 34px;
-            height: 34px;
-            display: flex;
+
+        .profile-btn {
+            display: inline-flex;
             align-items: center;
             justify-content: center;
+            gap: 8px;
+            min-height: 34px;
+            padding: 0 12px;
+            margin-left: 6px;
             color: var(--text-secondary);
-            font-size: 14px;
-            background: transparent;
-            border: 1px solid var(--border-color);
+            font-size: 12px;
+            white-space: nowrap;
+            background: rgba(108, 92, 231, 0.08);
+            border: 1px solid rgba(108, 92, 231, 0.35);
             cursor: pointer;
+            text-decoration: none;
             transition: all 0.2s;
         }
 
-        .logout-btn:hover:not(:disabled) {
-            color: var(--danger-color);
-            border-color: rgba(214, 92, 104, 0.5);
-            background: rgba(214, 92, 104, 0.07);
-        }
-
-        .logout-btn:disabled {
-            cursor: not-allowed;
-            opacity: 0.6;
-        }
-
-        /* ==========================
-           主体
-        ========================== */
-        .page {
-            flex: 1;
-            width: 100%;
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 45px 5% 60px;
-        }
-
-        .welcome {
-            margin-bottom: 30px;
-        }
-
-        .welcome small {
-            display: block;
-            color: var(--accent-color);
-            font-size: 9px;
-            letter-spacing: 2px;
-            margin-bottom: 10px;
-        }
-
-        .welcome h2 {
-            font-size: 30px;
-            letter-spacing: -0.5px;
-            font-weight: 700;
-        }
-
-        .welcome h2 span {
-            background: linear-gradient(90deg,
-                    var(--primary-color),
-                    var(--accent-color));
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        /* ==========================
-           功能卡片
-        ========================== */
-        .modules {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 22px;
-            margin-bottom: 30px;
-        }
-
-        .module-card {
-            position: relative;
-            min-height: 250px;
-            padding: 34px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            overflow: hidden;
-            cursor: pointer;
-            text-decoration: none;
-            color: inherit;
-            background: rgba(21, 24, 30, 0.96);
-            border: 1px solid var(--border-color);
-            transition: all 0.25s ease;
-        }
-
-        .module-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg,
-                    var(--primary-color),
-                    var(--accent-color));
-            opacity: 0.45;
-            transition: opacity 0.25s;
-        }
-
-        .module-card:hover {
-            transform: translateY(-3px);
-            border-color: var(--border-light);
-            box-shadow: 0 25px 55px rgba(0, 0, 0, 0.45);
-        }
-
-        .module-card:hover::before {
-            opacity: 1;
-        }
-
-        .module-card::after {
-            content: "";
-            position: absolute;
-            width: 200px;
-            height: 200px;
-            right: -90px;
-            bottom: -100px;
-            border: 1px solid rgba(0, 194, 203, 0.12);
-            transform: rotate(45deg);
-            transition: transform 0.35s ease;
-        }
-
-        .module-card:hover::after {
-            transform: rotate(45deg) scale(1.12);
-        }
-
-        .module-icon {
-            width: 52px;
-            height: 52px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 22px;
-            color: var(--secondary-color);
-            background: rgba(108, 92, 231, 0.08);
-            border: 1px solid rgba(108, 92, 231, 0.28);
-        }
-
-        .module-body {
-            margin-top: 26px;
-        }
-
-        .module-body small {
-            display: block;
-            color: var(--text-dark);
-            font-size: 9px;
-            letter-spacing: 2px;
-            margin-bottom: 9px;
-        }
-
-        .module-body h3 {
-            font-size: 22px;
-            font-weight: 700;
-            margin-bottom: 10px;
-            letter-spacing: 0.3px;
-        }
-
-        .module-body p {
-            font-size: 12px;
-            line-height: 1.7;
-            color: var(--text-secondary);
-            max-width: 340px;
-        }
-
-        .module-footer {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 24px;
-            font-size: 10px;
-            letter-spacing: 1.5px;
-            color: var(--accent-color);
-        }
-
-        .module-footer .arrow {
-            transition: transform 0.25s;
-        }
-
-        .module-card:hover .module-footer .arrow {
-            transform: translateX(5px);
-        }
-
-        /* 仓库卡片：青色调 */
-        .module-card.warehouse .module-icon {
-            color: var(--accent-color);
-            background: rgba(0, 194, 203, 0.07);
-            border-color: rgba(0, 194, 203, 0.28);
-        }
-
-        .module-card.warehouse .module-footer {
-            color: var(--accent-color);
-        }
-
-        /* ==========================
-           底部状态面板
-        ========================== */
-        .status-panel {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            background: rgba(21, 24, 30, 0.9);
-            border: 1px solid var(--border-color);
-        }
-
-        .status-item {
-            padding: 20px 24px;
-            border-right: 1px solid var(--border-color);
-        }
-
-        .status-item:last-child {
-            border-right: none;
-        }
-
-        .status-label {
-            font-size: 9px;
-            letter-spacing: 1.5px;
-            color: var(--text-dark);
-            margin-bottom: 9px;
-        }
-
-        .status-value {
-            font-size: 15px;
-            font-weight: 600;
-            color: var(--text-color);
-        }
-
-        .status-value.online {
-            color: var(--success-color);
-        }
-
-        /* ==========================
-           Footer
-        ========================== */
-        footer {
-            min-height: 50px;
-            padding: 0 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: var(--text-dark);
-            font-size: 9px;
-            letter-spacing: 0.5px;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .footer-status {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-        }
-
-        .system-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--success-color);
-            box-shadow: 0 0 8px rgba(88, 201, 133, 0.8);
-        }
-
-        /* ==========================
-           动画
-        ========================== */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(15px);
-            animation: fadeIn 0.55s ease forwards;
-        }
-
-        .delay-1 {
-            animation-delay: 0.1s;
-        }
-
-        .delay-2 {
-            animation-delay: 0.2s;
-        }
-
-        .delay-3 {
-            animation-delay: 0.3s;
-        }
-
-        @keyframes fadeIn {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* ==========================
-           响应式
-        ========================== */
-        @media (max-width: 850px) {
-            .modules {
-                grid-template-columns: 1fr;
-            }
-
-            .status-panel {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .status-item:nth-child(2) {
-                border-right: none;
-            }
-
-            .status-item:nth-child(1),
-            .status-item:nth-child(2) {
-                border-bottom: 1px solid var(--border-color);
-            }
+        .profile-btn:hover {
+            color: white;
+            border-color: var(--secondary-color);
+            background: rgba(108, 92, 231, 0.18);
         }
 
         @media (max-width: 620px) {
-            .navbar {
-                padding: 0 16px;
-                height: auto;
-                flex-wrap: wrap;
-                gap: 12px;
-                padding-top: 12px;
-                padding-bottom: 12px;
+            .profile-btn {
+                padding: 0 9px;
+                margin-left: 0;
+            }
+        }
+
+        .logout-btn {
+
+            margin-left: 6px;
+
+            width: 34px;
+
+            height: 34px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: var(--text-secondary);
+
+            font-size: 14px;
+
+            background: transparent;
+
+            border: 1px solid var(--border-color);
+
+            cursor: pointer;
+
+            transition: all 0.2s;
+
+        }
+
+        .logout-btn:hover:not(:disabled) {
+
+            color: var(--danger-color);
+
+            border-color: rgba(214, 92, 104, 0.5);
+
+            background: rgba(214, 92, 104, 0.07);
+
+        }
+
+        .logout-btn:disabled {
+
+            cursor: not-allowed;
+
+            opacity: 0.6;
+
+        }
+
+        /* ==========================
+
+           主体
+
+        ========================== */
+
+        .page {
+
+            flex: 1;
+
+            width: 100%;
+
+            max-width: 1180px;
+
+            margin: 0 auto;
+
+            padding: 45px 5% 60px;
+
+        }
+
+        .welcome {
+
+            margin-bottom: 30px;
+
+        }
+
+        .welcome small {
+
+            display: block;
+
+            color: var(--accent-color);
+
+            font-size: 9px;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 10px;
+
+        }
+
+        .welcome h2 {
+
+            font-size: 30px;
+
+            letter-spacing: -0.5px;
+
+            font-weight: 700;
+
+        }
+
+        .welcome h2 span {
+
+            background: linear-gradient(90deg,
+
+                    var(--primary-color),
+
+                    var(--accent-color));
+
+            -webkit-background-clip: text;
+
+            background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+
+        }
+
+        /* ==========================
+
+           功能卡片
+
+        ========================== */
+
+        .modules {
+
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 22px;
+
+            margin-bottom: 30px;
+
+        }
+
+        .module-card {
+
+            position: relative;
+
+            min-height: 250px;
+
+            padding: 34px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: space-between;
+
+            overflow: hidden;
+
+            cursor: pointer;
+
+            text-decoration: none;
+
+            color: inherit;
+
+            background: rgba(21, 24, 30, 0.96);
+
+            border: 1px solid var(--border-color);
+
+            transition: all 0.25s ease;
+
+        }
+
+        .module-card::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 3px;
+
+            background: linear-gradient(90deg,
+
+                    var(--primary-color),
+
+                    var(--accent-color));
+
+            opacity: 0.45;
+
+            transition: opacity 0.25s;
+
+        }
+
+        .module-card:hover {
+
+            transform: translateY(-3px);
+
+            border-color: var(--border-light);
+
+            box-shadow: 0 25px 55px rgba(0, 0, 0, 0.45);
+
+        }
+
+        .module-card:hover::before {
+
+            opacity: 1;
+
+        }
+
+        .module-card::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 200px;
+
+            height: 200px;
+
+            right: -90px;
+
+            bottom: -100px;
+
+            border: 1px solid rgba(0, 194, 203, 0.12);
+
+            transform: rotate(45deg);
+
+            transition: transform 0.35s ease;
+
+        }
+
+        .module-card:hover::after {
+
+            transform: rotate(45deg) scale(1.12);
+
+        }
+
+        .module-icon {
+
+            width: 52px;
+
+            height: 52px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 22px;
+
+            color: var(--secondary-color);
+
+            background: rgba(108, 92, 231, 0.08);
+
+            border: 1px solid rgba(108, 92, 231, 0.28);
+
+        }
+
+        .module-body {
+
+            margin-top: 26px;
+
+        }
+
+        .module-body small {
+
+            display: block;
+
+            color: var(--text-dark);
+
+            font-size: 9px;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 9px;
+
+        }
+
+        .module-body h3 {
+
+            font-size: 22px;
+
+            font-weight: 700;
+
+            margin-bottom: 10px;
+
+            letter-spacing: 0.3px;
+
+        }
+
+        .module-body p {
+
+            font-size: 12px;
+
+            line-height: 1.7;
+
+            color: var(--text-secondary);
+
+            max-width: 340px;
+
+        }
+
+        .module-footer {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            margin-top: 24px;
+
+            font-size: 10px;
+
+            letter-spacing: 1.5px;
+
+            color: var(--accent-color);
+
+        }
+
+        .module-footer .arrow {
+
+            transition: transform 0.25s;
+
+        }
+
+        .module-card:hover .module-footer .arrow {
+
+            transform: translateX(5px);
+
+        }
+
+        /* 仓库卡片：青色调 */
+
+        .module-card.warehouse .module-icon {
+
+            color: var(--accent-color);
+
+            background: rgba(0, 194, 203, 0.07);
+
+            border-color: rgba(0, 194, 203, 0.28);
+
+        }
+
+        .module-card.warehouse .module-footer {
+
+            color: var(--accent-color);
+
+        }
+
+        /* ==========================
+
+           底部状态面板
+
+        ========================== */
+
+        .status-panel {
+
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            background: rgba(21, 24, 30, 0.9);
+
+            border: 1px solid var(--border-color);
+
+        }
+
+        .status-item {
+
+            padding: 20px 24px;
+
+            border-right: 1px solid var(--border-color);
+
+        }
+
+        .status-item:last-child {
+
+            border-right: none;
+
+        }
+
+        .status-label {
+
+            font-size: 9px;
+
+            letter-spacing: 1.5px;
+
+            color: var(--text-dark);
+
+            margin-bottom: 9px;
+
+        }
+
+        .status-value {
+
+            font-size: 15px;
+
+            font-weight: 600;
+
+            color: var(--text-color);
+
+        }
+
+        .status-value.online {
+
+            color: var(--success-color);
+
+        }
+
+        /* ==========================
+
+           Footer
+
+        ========================== */
+
+        footer {
+
+            min-height: 50px;
+
+            padding: 0 5%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            color: var(--text-dark);
+
+            font-size: 9px;
+
+            letter-spacing: 0.5px;
+
+            border-top: 1px solid var(--border-color);
+
+        }
+
+        .footer-status {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+        }
+
+        .system-dot {
+
+            width: 6px;
+
+            height: 6px;
+
+            border-radius: 50%;
+
+            background: var(--success-color);
+
+            box-shadow: 0 0 8px rgba(88, 201, 133, 0.8);
+
+        }
+
+        /* ==========================
+
+           动画
+
+        ========================== */
+
+        .fade-in {
+
+            opacity: 0;
+
+            transform: translateY(15px);
+
+            animation: fadeIn 0.55s ease forwards;
+
+        }
+
+        .delay-1 {
+
+            animation-delay: 0.1s;
+
+        }
+
+        .delay-2 {
+
+            animation-delay: 0.2s;
+
+        }
+
+        .delay-3 {
+
+            animation-delay: 0.3s;
+
+        }
+
+        @keyframes fadeIn {
+
+            to {
+
+                opacity: 1;
+
+                transform: translateY(0);
+
             }
 
-            .nav-right {
-                width: 100%;
-                justify-content: space-between;
-                gap: 12px;
-            }
+        }
 
-            .user-box {
-                padding-left: 0;
-                border-left: none;
-            }
+        /* ==========================
 
-            .user-meta {
-                display: none;
-            }
+           响应式
 
-            .balance {
-                padding: 6px 12px;
-            }
+        ========================== */
 
-            .welcome h2 {
-                font-size: 24px;
-            }
+        @media (max-width: 850px) {
 
-            .module-card {
-                min-height: 210px;
-                padding: 26px;
+            .modules {
+
+                grid-template-columns: 1fr;
+
             }
 
             .status-panel {
+
+                grid-template-columns: repeat(2, 1fr);
+
+            }
+
+            .status-item:nth-child(2) {
+
+                border-right: none;
+
+            }
+
+            .status-item:nth-child(1),
+
+            .status-item:nth-child(2) {
+
+                border-bottom: 1px solid var(--border-color);
+
+            }
+
+        }
+
+        @media (max-width: 620px) {
+
+            .navbar {
+
+                padding: 0 16px;
+
+                height: auto;
+
+                flex-wrap: wrap;
+
+                gap: 12px;
+
+                padding-top: 12px;
+
+                padding-bottom: 12px;
+
+            }
+
+            .nav-right {
+
+                width: 100%;
+
+                justify-content: space-between;
+
+                gap: 12px;
+
+            }
+
+            .user-box {
+
+                padding-left: 0;
+
+                border-left: none;
+
+            }
+
+            .user-meta {
+
+                display: none;
+
+            }
+
+            .balance {
+
+                padding: 6px 12px;
+
+            }
+
+            .welcome h2 {
+
+                font-size: 24px;
+
+            }
+
+            .module-card {
+
+                min-height: 210px;
+
+                padding: 26px;
+
+            }
+
+            .status-panel {
+
                 grid-template-columns: 1fr;
+
             }
 
             .status-item {
+
                 border-right: none;
+
                 border-bottom: 1px solid var(--border-color);
+
             }
 
             .status-item:last-child {
+
                 border-bottom: none;
+
             }
 
             footer {
+
                 padding: 15px;
+
                 flex-direction: column;
+
                 justify-content: center;
+
                 gap: 7px;
+
             }
+
         }
     </style>
 
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <link rel="stylesheet" href="https\://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
 </head>
 
 <body>
 
     <!-- ==================================
+
          顶部导航栏
+
     ================================== -->
+
     <nav class="navbar">
 
         <div class="logo">
+
             <div class="logo-mark">A</div>
+
             <h1>AURORA</h1>
+
         </div>
 
         <div class="nav-right">
 
             <!-- 卢布余额 -->
+
             <div class="balance" title="卢布余额">
+
                 <div class="balance-icon">₽</div>
+
                 <span class="balance-value" id="balanceValue">--</span>
+
             </div>
 
             <!-- 用户信息 -->
+
             <div class="user-box">
+
                 <div class="avatar" id="avatar">?</div>
+
                 <div class="user-meta">
+
                     <span class="user-nickname" id="nickname">加载中…</span>
+
                     <span class="user-level" id="level">LOADING</span>
+
                 </div>
+
+                <a class="profile-btn" href="/profile.html" title="个人资料">
+                    <i class="fas fa-user-cog"></i>
+                    <span>个人资料</span>
+                </a>
                 <button class="logout-btn" id="logoutBtn" title="退出登录">
+
                     <i class="fas fa-sign-out-alt"></i>
+
                 </button>
+
             </div>
 
         </div>
 
     </nav>
 
-
     <!-- ==================================
+
          主体
+
     ================================== -->
+
     <main class="page">
 
         <div class="welcome fade-in">
+
             <small>TRADING TERMINAL · MAIN MENU</small>
+
             <h2>欢迎回来，<span id="welcomeName">干员</span></h2>
+
         </div>
 
-
         <!-- 功能入口 -->
+
         <div class="modules">
 
             <!-- 仓库 -->
+
             <a href="/inventory.html" class="module-card warehouse fade-in delay-1">
+
                 <div class="module-icon">
+
                     <i class="fas fa-boxes-stacked"></i>
+
                 </div>
 
                 <div class="module-body">
+
                     <small>STASH · INVENTORY</small>
+
                     <h3>我的仓库</h3>
+
                     <p>
+
                         查看你的物资储备、装备与战利品。
+
                         整理物品、管理容器，为下一次交易做好准备。
+
                     </p>
+
                 </div>
 
                 <div class="module-footer">
+
                     <span>OPEN STASH</span>
+
                     <span class="arrow">→</span>
+
                 </div>
+
             </a>
 
-
             <!-- 市场 -->
+
             <a href="/market.html" class="module-card fade-in delay-2">
+
                 <div class="module-icon">
+
                     <i class="fas fa-store"></i>
+
                 </div>
 
                 <div class="module-body">
+
                     <small>FLEA MARKET</small>
+
                     <h3>跳蚤市场</h3>
+
                     <p>
+
                         浏览玩家挂单，出售你的战利品，
+
                         寻找稀有装备与物资，自由定价，公平交易。
+
                     </p>
+
                 </div>
 
                 <div class="module-footer">
+
                     <span>ENTER MARKET</span>
+
                     <span class="arrow">→</span>
+
                 </div>
+
             </a>
 
         </div>
 
-
         <!-- 底部状态 -->
+
         <div class="status-panel fade-in delay-3">
 
             <div class="status-item">
+
                 <div class="status-label">MARKET STATUS</div>
+
                 <div class="status-value online">ONLINE</div>
+
             </div>
 
             <div class="status-item">
+
                 <div class="status-label">ACTIVE LISTINGS</div>
+
                 <div class="status-value" id="listingCount">--</div>
+
             </div>
 
             <div class="status-item">
+
                 <div class="status-label">STASH ITEMS</div>
+
                 <div class="status-value" id="itemCount">--</div>
+
             </div>
 
             <div class="status-item">
+
                 <div class="status-label">CONNECTION</div>
+
                 <div class="status-value online">SECURE</div>
+
             </div>
 
         </div>
 
     </main>
 
-
     <!-- ==================================
+
          Footer
+
     ================================== -->
+
     <footer>
+
         <div>AURORA FLEA MARKET © 2026</div>
+
         <div class="footer-status">
+
             <span class="system-dot"></span>
+
             SECURE CONNECTION
+
         </div>
+
     </footer>
 
-
     <!-- ==================================
+
          JavaScript
+
     ================================== -->
+
     <script>
 
         /* ==========================================================
+
          * 常量 & 工具
+
          * ========================================================== */
 
         const LOGIN_PAGE = "/index.html";
 
         // 数字格式化：1234567 → 1,234,567
+
         function formatNumber(n) {
+
             return Number(n).toLocaleString("en-US");
+
         }
 
         // 清空本地登录状态（localStorage + cookie）
+
         function clearAuth() {
+
             localStorage.removeItem("token");
 
             // 覆盖所有可能的 cookie path / SameSite 组合
+
             document.cookie = "token=; Path=/; Max-Age=0; SameSite=Lax";
+
             document.cookie = "token=; Path=/; Max-Age=0; SameSite=None; Secure";
+
         }
 
         // 统一处理 token 失效：清状态 + 跳登录页
+
         function redirectToLogin() {
+
             clearAuth();
+
             window.location.replace(LOGIN_PAGE);
+
         }
 
         /*
+
          * 带鉴权的 fetch 封装
+
          * - 自动带上 Authorization 头（兼容 localStorage 方案）
+
          * - 自动 credentials: "include"（兼容 cookie 方案）
+
          * - 任何请求返回 401，统一跳登录页
+
          */
+
         async function apiFetch(url, options = {}) {
 
             const headers = Object.assign(
+
                 {
+
                     "Content-Type": "application/json",
+
                     "Authorization": "Bearer " + (localStorage.getItem("token") || "")
+
                 },
+
                 options.headers || {}
+
             );
 
             const res = await fetch(url, Object.assign(
+
                 {
+
                     credentials: "include",
+
                     headers: headers
+
                 },
+
                 options
+
             ));
 
             // 401：token 失效，统一回登录页
+
             if (res.status === 401) {
+
                 redirectToLogin();
+
                 throw new Error("unauthorized");
+
             }
 
             return res;
+
         }
 
-
         /* ==========================================================
+
          * 加载用户信息
+
          * GET /api/user/profile
+
          *
+
          * 预期返回:
+
          * {
+
          *   "success": true,
+
          *   "data": {
+
          *     "nickname": "Ghost",
+
          *     "level": 42,
+
          *     "roubles": 1250000
+
          *   }
+
          * }
+
          * ========================================================== */
+
         async function loadUserProfile() {
-
             try {
+                const res = await apiFetch("/api/user/profile", {
+                    method: "GET"
+                });
 
-                const res = await apiFetch("/api/user/profile", { method: "GET" });
+                // 获取用户信息失败，视为登录状态无效
+                if (!res.ok) {
+                    redirectToLogin();
+                    throw new Error("获取用户信息失败，HTTP 状态码：" + res.status);
+                }
 
                 const json = await res.json();
 
-                if (!json.success) {
-                    throw new Error(json.message || "加载用户信息失败");
+                // 后端业务处理失败或响应数据异常
+                if (!json.success || !json.data) {
+                    redirectToLogin();
+                    throw new Error(json.message || "用户信息无效");
                 }
 
                 const user = json.data;
-
 
                 // 昵称
                 document.getElementById("nickname").textContent =
@@ -834,76 +1441,93 @@
                 document.getElementById("welcomeName").textContent =
                     user.nickname || "干员";
 
-
                 // 头像首字母
                 document.getElementById("avatar").textContent =
                     (user.nickname || "?").charAt(0).toUpperCase();
-
 
                 // 等级
                 document.getElementById("level").textContent =
                     user.level ? ("LEVEL " + user.level) : "OPERATOR";
 
-
                 // 卢布余额
                 document.getElementById("balanceValue").textContent =
                     formatNumber(user.roubles || 0);
 
-            }
-            catch (err) {
+            } catch (err) {
+                // 无论是 token 失效、网络错误还是数据解析错误，
+                // 都清除本地登录状态并返回登录页面
+                console.error("获取用户信息失败，返回登录页面：", err);
 
-                // unauthorized 已在 apiFetch 里跳转，这里只处理其它错误
-                if (err.message !== "unauthorized") {
-                    console.error("加载用户信息失败:", err);
-                    document.getElementById("nickname").textContent = "加载失败";
-                }
-
+                redirectToLogin();
             }
         }
 
-
         /* ==========================================================
+
          * 加载统计数据（挂单数 / 仓库物品数）
+
          * 这两个接口可选，失败不影响主流程
+
          * ========================================================== */
+
         async function loadStats() {
 
             try {
 
                 const [marketRes, stashRes] = await Promise.allSettled([
+
                     apiFetch("/api/market/my-count"),
+
                     apiFetch("/api/user/inventory/count")
+
                 ]);
 
                 if (marketRes.status === "fulfilled" && marketRes.value.ok) {
+
                     const m = await marketRes.value.json();
+
                     if (m.success) {
+
                         document.getElementById("listingCount").textContent =
+
                             formatNumber(m.data.count || 0);
+
                     }
+
                 }
 
                 if (stashRes.status === "fulfilled" && stashRes.value.ok) {
+
                     const s = await stashRes.value.json();
+
                     if (s.success) {
+
                         document.getElementById("itemCount").textContent =
+
                             formatNumber(s.data.count || 0);
+
                     }
+
                 }
 
             }
+
             catch (err) {
 
                 // 统计接口没写好也不影响主流程
+
                 console.warn("统计信息加载失败:", err);
 
             }
+
         }
 
-
         /* ==========================================================
+
          * 退出登录
+
          * ========================================================== */
+
         function bindLogout() {
 
             const btn = document.getElementById("logoutBtn");
@@ -911,46 +1535,75 @@
             btn.addEventListener("click", async function () {
 
                 if (!confirm("确定要退出登录吗？")) {
+
                     return;
+
                 }
 
                 // 禁用按钮，防止重复点击
+
                 btn.disabled = true;
+
                 btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
 
                 try {
+
                     // 通知后端销毁 session / 清 cookie
+
                     // 注意：这里用原生 fetch，避免 apiFetch 的 401 逻辑干扰退出流程
+
                     await fetch("/api/logout", {
+
                         method: "POST",
+
                         credentials: "include",
+
                         headers: {
+
                             "Content-Type": "application/json",
+
                             "Authorization": "Bearer " + (localStorage.getItem("token") || "")
+
                         }
+
                     });
+
                 }
+
                 catch (err) {
+
                     // 即使请求失败，也要继续清本地，不能卡住用户
+
                     console.warn("登出请求失败:", err);
+
                 }
+
                 finally {
+
                     // 清状态 + 回登录页
+
                     clearAuth();
+
                     window.location.replace(LOGIN_PAGE);
+
                 }
 
             });
+
         }
 
-
         /* ==========================================================
+
          * 页面初始化
+
          * ========================================================== */
+
         window.addEventListener("DOMContentLoaded", function () {
 
             bindLogout();
+
             loadUserProfile();
+
             loadStats();
 
         });

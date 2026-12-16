@@ -6,7 +6,8 @@
     "user": "lunisolar",
     "passwd": "4164",
     "tables": [
-        "users"
+        "users",
+        "player_stashes"
     ],
     "relationships": {
         "enabled": false,

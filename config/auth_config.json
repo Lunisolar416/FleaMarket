@@ -1,0 +1,35 @@
+{
+    "app": {
+        "name": "FleaMarket-AuthService",
+        "number_of_threads": 4
+    },
+    "listeners": [
+        {
+            "address": "127.0.0.1",
+            "port": 9001,
+            "https": false
+        }
+    ],
+    "db_clients": [
+        {
+            "name": "default",
+            "rdbms": "postgresql",
+            "host": "127.0.0.1",
+            "port": 5432,
+            "dbname": "flea_market",
+            "user": "lunisolar",
+            "passwd": "4164",
+            "connection_number": 4
+        }
+    ],
+    "plugins": [
+        {
+            "name": "AuthPlugin",
+            "dependencies": [],
+            "config": {
+                "address": "amqp://guest:guest@127.0.0.1/",
+                "max_pending_publishes": 10000
+            }
+        }
+    ]
+}

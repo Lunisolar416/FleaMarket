@@ -130,6 +130,30 @@ gateway/fast:
 	cd /home/lunisolar/cpp/FleaMarket/build && $(MAKE) $(MAKESILENT) -f gateway/CMakeFiles/gateway.dir/build.make gateway/CMakeFiles/gateway.dir/build
 .PHONY : gateway/fast
 
+__/util/JwtHandle.o: __/util/JwtHandle.cc.o
+.PHONY : __/util/JwtHandle.o
+
+# target to build an object file
+__/util/JwtHandle.cc.o:
+	cd /home/lunisolar/cpp/FleaMarket/build && $(MAKE) $(MAKESILENT) -f gateway/CMakeFiles/gateway.dir/build.make gateway/CMakeFiles/gateway.dir/__/util/JwtHandle.cc.o
+.PHONY : __/util/JwtHandle.cc.o
+
+__/util/JwtHandle.i: __/util/JwtHandle.cc.i
+.PHONY : __/util/JwtHandle.i
+
+# target to preprocess a source file
+__/util/JwtHandle.cc.i:
+	cd /home/lunisolar/cpp/FleaMarket/build && $(MAKE) $(MAKESILENT) -f gateway/CMakeFiles/gateway.dir/build.make gateway/CMakeFiles/gateway.dir/__/util/JwtHandle.cc.i
+.PHONY : __/util/JwtHandle.cc.i
+
+__/util/JwtHandle.s: __/util/JwtHandle.cc.s
+.PHONY : __/util/JwtHandle.s
+
+# target to generate assembly for a file
+__/util/JwtHandle.cc.s:
+	cd /home/lunisolar/cpp/FleaMarket/build && $(MAKE) $(MAKESILENT) -f gateway/CMakeFiles/gateway.dir/build.make gateway/CMakeFiles/gateway.dir/__/util/JwtHandle.cc.s
+.PHONY : __/util/JwtHandle.cc.s
+
 src/GatewayController.o: src/GatewayController.cc.o
 .PHONY : src/GatewayController.o
 
@@ -187,6 +211,9 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... gateway"
+	@echo "... __/util/JwtHandle.o"
+	@echo "... __/util/JwtHandle.i"
+	@echo "... __/util/JwtHandle.s"
 	@echo "... src/GatewayController.o"
 	@echo "... src/GatewayController.i"
 	@echo "... src/GatewayController.s"

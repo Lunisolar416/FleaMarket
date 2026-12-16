@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+BUILD_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+SERVICES=(
+    "gateway/gateway"
+    "AuthService/authservice"
+    "UserService/userservice"
+    "InventoryService/inventoryservice"
+)
+
+PIDS=()
+
+cleanup() {
+    echo
+    echo "正在停止服务..."
+
+    for pid in "${PIDS[@]}"; do
+        kill "$pid" 2>/dev/null || true
+    done
+
+    for pid in "${PIDS[@]}"; do
+        wait "$pid" 2>/dev/null || true
+    done
+
+    echo "服务已停止。"
+}
+
+trap cleanup INT TERM EXIT
+
+for service_path in "${SERVICES[@]}"; do
+    executable="$BUILD_DIR/$service_path"
+    service_dir="$(dirname "$executable")"
+    service_name="$(basename "$executable")"
+
+    if [[ ! -x "$executable" ]]; then
+        echo "错误：找不到可执行文件或没有执行权限：$executable" >&2
+        exit 1
+    fi
+
+    echo "启动 $service_path ..."
+    (
+        cd "$service_dir"
+        exec "./$service_name"
+    ) &
+
+    PIDS+=("$!")
+    sleep 1
+done
+
+echo "所有服务已启动，按 Ctrl+C 停止。"
+
+while true; do
+    sleep 1
+done
