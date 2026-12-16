@@ -16,6 +16,7 @@ class AuthController : public drogon::HttpController<AuthController>
 
     ADD_METHOD_TO(AuthController::handleRegister, "/api/register", drogon::Post);
     ADD_METHOD_TO(AuthController::handlelogin, "/api/login", drogon::Post);
+    ADD_METHOD_TO(AuthController::handlelogout, "/api/logout", drogon::Post);
     METHOD_LIST_END;
 
   private:
@@ -24,6 +25,8 @@ class AuthController : public drogon::HttpController<AuthController>
 
     void handlelogin(const drogon::HttpRequestPtr& req,
                      std::function<void(const drogon::HttpResponsePtr&)>&& callback);
+    void handlelogout(const drogon::HttpRequestPtr& req,
+                      std::function<void(const drogon::HttpResponsePtr&)>&& callback);
 
   private:
     AuthService m_userService;
