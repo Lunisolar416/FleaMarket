@@ -13,7 +13,7 @@ InventoryService::InventoryService(const drogon::orm::DbClientPtr& dbclient)
 std::optional<Inventory> InventoryService::getInitInventoryData(uint64_t userId)
 {
     LOG_INFO << "Fetching initial inventory data for user: " << userId;
-    if (userId == 0 && userId > 1000000000)
+    if (userId == 0 || userId > 1000000000)
     {
         throw std::invalid_argument("Invalid userId");
     }
