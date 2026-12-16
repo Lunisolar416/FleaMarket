@@ -1,26 +1,14 @@
 #include "../include/InventoryController.h"
+#include "../../util/AuthUtils.h"
 #include "../../util/JwtHandle.h"
 #include "../include/InventoryService.h"
 #include <drogon/HttpAppFramework.h>
-std::optional<std::string> extractBearerToken(const drogon::HttpRequestPtr& req)
-{
-    const std::string authHeader = req->getHeader("Authorization");
-
-    constexpr std::string_view prefix = "Bearer ";
-
-    if (authHeader.size() <= prefix.size() || authHeader.compare(0, prefix.size(), prefix) != 0)
-    {
-        return std::nullopt;
-    }
-
-    return authHeader.substr(prefix.size());
-}
 
 void InventoryController::handleInventory(
     const drogon::HttpRequestPtr& req,
     std::function<void(const drogon::HttpResponsePtr&)>&& callback)
 {
-    const auto tokenOpt = extractBearerToken(req);
+    const auto tokenOpt = AuthUtils::extractToken(req);
 
     if (!tokenOpt.has_value())
     {
