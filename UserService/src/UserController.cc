@@ -1,4 +1,5 @@
 #include "../include/UserController.h"
+#include "../../util/AuthUtils.h"
 #include "../../util/JwtHandle.h"
 #include <cstddef>
 #include <cstdint>
@@ -8,26 +9,13 @@
 #include <iostream>
 #include <json/value.h>
 #include <optional>
-std::optional<std::string> extractBearerToken(const drogon::HttpRequestPtr& req)
-{
-    const std::string authHeader = req->getHeader("Authorization");
-
-    constexpr std::string_view prefix = "Bearer ";
-
-    if (authHeader.size() <= prefix.size() || authHeader.compare(0, prefix.size(), prefix) != 0)
-    {
-        return std::nullopt;
-    }
-
-    return authHeader.substr(prefix.size());
-}
 
 void UserController::handleGetUserInfo(
     const drogon::HttpRequestPtr& req,
     std::function<void(const drogon::HttpResponsePtr&)>&& callback)
 {
     // 1. 提取 Token
-    const auto tokenOpt = extractBearerToken(req);
+    const auto tokenOpt = AuthUtils::extractToken(req);
 
     if (!tokenOpt.has_value())
     {
@@ -127,7 +115,7 @@ void UserController::handleUpdateUserInfo(
     std::function<void(const drogon::HttpResponsePtr&)>&& callback)
 {
     // 1. 提取 Token
-    const auto tokenOpt = extractBearerToken(req);
+    const auto tokenOpt = AuthUtils::extractToken(req);
 
     if (!tokenOpt.has_value())
     {
@@ -298,7 +286,7 @@ void UserController::handleChangeUserPassword(
     std::function<void(const drogon::HttpResponsePtr&)>&& callback)
 {
     // 1. 提取 Token
-    const auto tokenOpt = extractBearerToken(req);
+    const auto tokenOpt = AuthUtils::extractToken(req);
 
     if (!tokenOpt.has_value())
     {
