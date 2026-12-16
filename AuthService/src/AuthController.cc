@@ -15,7 +15,6 @@ void AuthController::registerRoutes()
 void AuthController::handleRegister(const drogon::HttpRequestPtr& req,
                                     std::function<void(const drogon::HttpResponsePtr&)>&& callback)
 {
-    std::cout << "enter userService controller" << std::endl;
     auto json = req->getJsonObject();
     if (!json)
     {
@@ -74,7 +73,7 @@ void AuthController::handleRegister(const drogon::HttpRequestPtr& req,
 void AuthController::handlelogin(const drogon::HttpRequestPtr& req,
                                  std::function<void(const drogon::HttpResponsePtr&)>&& callback)
 {
-    std::cout << "enter userService::Login controller" << std::endl;
+
     // 用户登录就携带了账号(username)和密码
     auto json = req->getJsonObject();
     // 合法性检查
@@ -113,4 +112,20 @@ void AuthController::handlelogin(const drogon::HttpRequestPtr& req,
     auto resp = drogon::HttpResponse::newHttpJsonResponse(result);
     resp->setStatusCode(code);
     callback(resp);
+}
+
+void AuthController::handlelogout(const drogon::HttpRequestPtr& req,
+                                  std::function<void(const drogon::HttpResponsePtr&)>&& callback)
+{
+    auto json = req->getJsonObject();
+    if (!json || !json->isMember("token"))
+    {
+        auto resp = drogon::HttpResponse::newHttpResponse();
+        resp->setStatusCode(drogon::HttpStatusCode::k400BadRequest);
+        resp->setBody("Invalid JSON or missing token");
+        callback(resp);
+        return;
+    }
+
+    std::string token = (*json)["token"].asString();
 }
