@@ -2,10 +2,14 @@
 
 #include <iostream>
 #include <stdexcept>
+#include <trantor/utils/Logger.h>
 
 void AuthPlugin::initAndStart(const Json::Value& config)
 {
-    // 读取 RabbitMQ 连接地址
+    // ========================================================
+    // 1. 初始化 RabbitMQ
+    // ========================================================
+
     if (!config.isMember("address") || !config["address"].isString())
     {
         throw std::runtime_error("AuthPlugin: missing or invalid RabbitMQ address");
@@ -13,7 +17,6 @@ void AuthPlugin::initAndStart(const Json::Value& config)
 
     const std::string address = config["address"].asString();
 
-    // 读取发布队列上限
     std::size_t maxPendingPublishes = 10000;
 
     if (config.isMember("max_pending_publishes"))
@@ -26,14 +29,44 @@ void AuthPlugin::initAndStart(const Json::Value& config)
         maxPendingPublishes = config["max_pending_publishes"].asUInt64();
     }
 
-    // 创建 RabbitMQ 客户端
     m_client = std::make_unique<RabbitMQClient>(address, maxPendingPublishes);
-    auto dbClient = drogon::app().getDbClient();
-    m_authservice = std::make_unique<AuthService>(dbClient);
-    // 启动异步连接
+
     m_client->start();
 
-    std::cout << "[AuthPlugin] RabbitMQ producer started\n";
+    // ========================================================
+    // 2. 初始化 PostgreSQL
+    // ========================================================
+
+    auto dbClient = drogon::app().getDbClient();
+
+    if (!dbClient)
+    {
+        throw std::runtime_error("AuthPlugin: PostgreSQL client not found");
+    }
+
+    m_authservice = std::make_unique<AuthService>(dbClient);
+
+    // ========================================================
+    // 3. 初始化 Redis
+    // ========================================================
+
+    m_redisClient = drogon::app().getRedisClient("auth_redis");
+
+    if (!m_redisClient)
+    {
+        throw std::runtime_error("AuthPlugin: Redis client not found");
+    }
+
+    // ========================================================
+    // 4. 初始化 Token 黑名单
+    // ========================================================
+
+    m_tokenBlacklist = std::make_shared<TokenBlackList>(m_redisClient);
+
+    LOG_INFO << "[AuthPlugin] RabbitMQ producer started\n";
+    LOG_INFO << "[AuthPlugin] PostgreSQL client initialized\n";
+    LOG_INFO << "[AuthPlugin] Redis client initialized\n";
+    LOG_INFO << "[AuthPlugin] TokenBlacklist initialized\n";
 }
 
 void AuthPlugin::shutdown()
@@ -44,8 +77,16 @@ void AuthPlugin::shutdown()
         m_client->stop();
         m_client.reset();
     }
+    // 2. 释放 TokenBlacklist
+    m_tokenBlacklist.reset();
 
-    std::cout << "[AuthPlugin] Shutdown\n";
+    // 3. 释放 RedisClient
+    m_redisClient.reset();
+
+    // 4. 释放 AuthService
+    m_authservice.reset();
+
+    LOG_INFO << "[AuthPlugin] Shutdown\n";
 }
 
 bool AuthPlugin::publish(const std::string& exchange, const std::string& routingKey,
@@ -53,7 +94,7 @@ bool AuthPlugin::publish(const std::string& exchange, const std::string& routing
 {
     if (!m_client || !m_client->isStarted())
     {
-        std::cerr << "[AuthPlugin] Producer is not started\n";
+        LOG_ERROR << "[AuthPlugin] Producer is not started\n";
         return false;
     }
 
