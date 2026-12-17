@@ -3,6 +3,7 @@
 
 #include "../../util/RabbitMq/RabbitMQClient.h"
 #include "AuthService.h"
+#include "TokenBlacklist.h"
 #include <drogon/drogon.h>
 #include <drogon/plugins/Plugin.h>
 #include <memory>
@@ -15,8 +16,16 @@ class AuthPlugin final : public drogon::Plugin<AuthPlugin>
                  const std::string& message);
 
   private:
+    // RabbitMq
     std::unique_ptr<RabbitMQClient> m_client;
+    // AuthService
     std::unique_ptr<AuthService> m_authservice;
+
+    // Redis
+    std::shared_ptr<drogon::nosql::RedisClient> m_redisClient;
+
+    // TokenBlackList
+    std::shared_ptr<TokenBlackList> m_tokenBlacklist;
 };
 
 #endif
