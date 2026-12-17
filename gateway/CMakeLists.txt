@@ -15,4 +15,6 @@ target_link_libraries(gateway
     PRIVATE
     Drogon::Drogon
     OpenSSL::Crypto
+    flea_auth
+    blacklists
 )
