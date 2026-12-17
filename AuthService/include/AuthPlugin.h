@@ -14,6 +14,10 @@ class AuthPlugin final : public drogon::Plugin<AuthPlugin>
     void shutdown() override;
     bool publish(const std::string& exchange, const std::string& routingKey,
                  const std::string& message);
+    std::shared_ptr<TokenBlackList> getTokenBlacklist() const
+    {
+        return m_tokenBlacklist;
+    }
 
   private:
     // RabbitMq
