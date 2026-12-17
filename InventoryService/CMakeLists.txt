@@ -17,7 +17,6 @@ add_executable(inventoryservice
     ${CMAKE_SOURCE_DIR}/models/Users.cc
     ${CMAKE_SOURCE_DIR}/models/PlayerStashes.cc
     ${CMAKE_SOURCE_DIR}/util/hash.cc
-    ${CMAKE_SOURCE_DIR}/util/JwtHandle.cc
     ${CMAKE_SOURCE_DIR}/util/RabbitMq/RabbitMQClient.cc
 )
 
@@ -26,6 +25,7 @@ target_link_libraries(inventoryservice
     /usr/include/jsoncpp
     Drogon::Drogon
     Boost::system
+    flea_auth
     amqpcpp
     pthread
     dl
