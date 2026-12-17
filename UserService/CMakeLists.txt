@@ -9,7 +9,6 @@ add_executable(userservice
     src/UserController.cc
     src/UserService.cc
     src/UserRepository.cc
-    ${CMAKE_SOURCE_DIR}/util/JwtHandle.cc
     ${CMAKE_SOURCE_DIR}/util/hash.cc
     ${CMAKE_SOURCE_DIR}/models/Users.cc
 )
@@ -17,4 +16,5 @@ add_executable(userservice
 target_link_libraries(userservice
     PRIVATE
     Drogon::Drogon
+    flea_auth
 )
