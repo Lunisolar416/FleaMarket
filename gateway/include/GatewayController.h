@@ -1,10 +1,34 @@
 #ifndef GATEWAY_CONTROLLER_H
 #define GATEWAY_CONTROLLER_H
+#include "../../util/TokenBlacklist/TokenBlacklist.h"
 #include <drogon/HttpController.h>
 #include <drogon/HttpRequest.h>
 #include <drogon/HttpResponse.h>
 #include <drogon/HttpTypes.h>
 #include <drogon/drogon.h>
+#include <drogon/nosql/RedisClient.h>
+
+class GatewayPlugin : public drogon::Plugin<GatewayPlugin>
+{
+
+  public:
+    void initAndStart(const Json::Value& config) override;
+
+    void shutdown() override;
+
+    std::shared_ptr<drogon::nosql::RedisClient> getRedisClient() const
+    {
+        return m_redisClient;
+    }
+    std::shared_ptr<TokenBlackList> getTokenBlacklist() const
+    {
+        return m_tokenBlacklist;
+    }
+
+  private:
+    std::shared_ptr<drogon::nosql::RedisClient> m_redisClient;
+    std::shared_ptr<TokenBlackList> m_tokenBlacklist;
+};
 
 class AuthFilter : public drogon::HttpFilter<AuthFilter>
 {
@@ -51,7 +75,8 @@ class GatewayController : public drogon::HttpController<GatewayController>
 
     // user
     ADD_METHOD_TO(GatewayController::getUserInfo, "/api/user/profile", drogon::Get, "AuthFilter");
-    ADD_METHOD_TO(GatewayController::updateUserInfo, "/api/user/profile", drogon::Patch, "AuthFilter");
+    ADD_METHOD_TO(GatewayController::updateUserInfo, "/api/user/profile", drogon::Patch,
+                  "AuthFilter");
     ADD_METHOD_TO(GatewayController::changeUserPassword, "/api/user/change-password", drogon::Post,
                   "AuthFilter");
 
