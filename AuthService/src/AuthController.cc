@@ -1,5 +1,6 @@
 #include "../include/AuthController.h"
 #include "../include/AuthService.h"
+#include "AuthUtils.h"
 #include <drogon/HttpResponse.h>
 #include <drogon/HttpTypes.h>
 #include <json/value.h>
@@ -54,11 +55,11 @@ void AuthController::handleRegister(const drogon::HttpRequestPtr& req,
     std::cout << "Email: " << email << std::endl;
     std::cout << "Password: " << password << std::endl;*/
 
-    RegisterResult regisgerResult = m_userService.registerUser(username, email, password, nickname);
+    RegisterResult regisgerResult = m_authService.registerUser(username, email, password, nickname);
 
     Json::Value result;
     result["result"] = regisgerResult == RegisterResult::Success ? "success" : "error";
-    result["message"] = m_userService.getRegisterMessage(regisgerResult);
+    result["message"] = m_authService.getRegisterMessage(regisgerResult);
     auto resp = drogon::HttpResponse::newHttpJsonResponse(result);
     if (regisgerResult == RegisterResult::Success)
     {
@@ -92,12 +93,12 @@ void AuthController::handlelogin(const drogon::HttpRequestPtr& req,
     auto password = (*json)["password"].asString();
     std::string token = "";
     // 登录
-    LoginResult loginResult = m_userService.loginUser(username, password, token);
+    LoginResult loginResult = m_authService.loginUser(username, password, token);
     // 不打印 token：日志泄露等于凭证泄露
 
     Json::Value result;
     result["result"] = loginResult == LoginResult::Success ? "success" : "error";
-    result["message"] = m_userService.getLoginMessage(loginResult);
+    result["message"] = m_authService.getLoginMessage(loginResult);
 
     drogon::HttpStatusCode code;
     if (loginResult == LoginResult::Success)
@@ -117,15 +118,58 @@ void AuthController::handlelogin(const drogon::HttpRequestPtr& req,
 void AuthController::handlelogout(const drogon::HttpRequestPtr& req,
                                   std::function<void(const drogon::HttpResponsePtr&)>&& callback)
 {
-    auto json = req->getJsonObject();
-    if (!json || !json->isMember("token"))
+    // 这时候请求携带了 token
+    const auto tokenOpt = AuthUtils::extractToken(req);
+    if (!tokenOpt.has_value())
     {
-        auto resp = drogon::HttpResponse::newHttpResponse();
-        resp->setStatusCode(drogon::HttpStatusCode::k400BadRequest);
-        resp->setBody("Invalid JSON or missing token");
-        callback(resp);
+        Json::Value json;
+        json["success"] = false;
+        json["message"] = "Missing or invalid Authorization header";
+
+        auto response = drogon::HttpResponse::newHttpJsonResponse(json);
+        response->setStatusCode(drogon::k401Unauthorized);
+        callback(response);
         return;
     }
 
-    std::string token = (*json)["token"].asString();
+    m_authService.logoutUser(tokenOpt.value(),
+                             [callback = std::move(callback)](LogoutResult result) mutable
+                             {
+                                 Json::Value json;
+                                 switch (result)
+                                 {
+                                 case LogoutResult::Success:
+                                     json["success"] = true;
+                                     json["message"] = "Logout successful";
+                                     break;
+
+                                 case LogoutResult::InvalidToken:
+                                     json["success"] = false;
+                                     json["message"] = "Invalid or expired token";
+                                     break;
+
+                                 case LogoutResult::RedisError:
+                                     json["success"] = false;
+                                     json["message"] = "Logout service temporarily unavailable";
+                                     break;
+                                 }
+                                 auto response = drogon::HttpResponse::newHttpJsonResponse(json);
+
+                                 switch (result)
+                                 {
+                                 case LogoutResult::Success:
+                                     response->setStatusCode(drogon::k200OK);
+                                     break;
+
+                                 case LogoutResult::InvalidToken:
+                                     response->setStatusCode(drogon::k401Unauthorized);
+                                     break;
+
+                                 case LogoutResult::RedisError:
+                                     response->setStatusCode(drogon::k503ServiceUnavailable);
+                                     break;
+                                 }
+
+                                 callback(response);
+                             });
 }
