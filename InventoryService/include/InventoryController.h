@@ -10,7 +10,7 @@ class InventoryController : public drogon::HttpController<InventoryController>
     InventoryController() : m_inventoryservice(drogon::app().getDbClient()) {}
     METHOD_LIST_BEGIN;
 
-    ADD_METHOD_TO(InventoryController::handleInventory, "api/inventory", drogon::Get);
+    ADD_METHOD_TO(InventoryController::handleInventory, "/api/inventory", drogon::Get);
 
     METHOD_LIST_END;
 

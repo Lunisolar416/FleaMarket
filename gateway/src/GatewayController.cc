@@ -1,11 +1,12 @@
 #include "../include/GatewayController.h"
+#include "../../util/AuthUtils.h"
 #include "../../util/JwtHandle.h"
 #include <json/value.h>
 #include <string_view>
-
 void AuthFilter::doFilter(const drogon::HttpRequestPtr& req, drogon::FilterCallback&& fcb,
                           drogon::FilterChainCallback&& fccb)
 {
+    /* 使上下游提取到的token保持一直
     // 1. 从 Authorization: Bearer xxx 取 token
     std::string token = req->getHeader("Authorization");
     constexpr std::string_view prefix = "Bearer ";
@@ -19,7 +20,8 @@ void AuthFilter::doFilter(const drogon::HttpRequestPtr& req, drogon::FilterCallb
     {
         token = req->getCookie("token");
     }
-
+*/
+    auto token = AuthUtils::extractToken(req);
     // 统一 401 响应：注意 filter 必须调用 fcb（拦截）或 fccb（放行）二选一，
     // 否则请求会一直挂到超时
     auto reject = [&fcb](const char* msg)
@@ -34,7 +36,7 @@ void AuthFilter::doFilter(const drogon::HttpRequestPtr& req, drogon::FilterCallb
         fcb(resp);
     };
 
-    if (token.empty())
+    if (!token.has_value())
     {
         reject("未登录：缺少 Authorization 或 token Cookie");
         return;
@@ -43,7 +45,7 @@ void AuthFilter::doFilter(const drogon::HttpRequestPtr& req, drogon::FilterCallb
     // 3. 网关只做粗校验（能不能解析、有没有过期），细校验交给业务服务
     try
     {
-        (void) JwtHandler::getUserId(token);
+        (void) JwtHandler::getUserId(*token);
     }
     catch (const std::exception&)
     {
@@ -103,8 +105,7 @@ void forwardWithEnvelope(const drogon::HttpRequestPtr& req,
         }
         // 上游服务有的自己已经包了一层 {success, data}，这里要展开，
         // 否则前端拿到的是 data.data.nickname，读 data.nickname 就是 undefined
-        const bool nested =
-            body.isObject() && body.isMember("data") && body["data"].isObject();
+        const bool nested = body.isObject() && body.isMember("data") && body["data"].isObject();
         out["data"] = nested ? body["data"] : body;
 
         // 兼容老前端：业务字段同时铺在顶层
@@ -128,7 +129,7 @@ void forwardWithEnvelope(const drogon::HttpRequestPtr& req,
 
     drogon::app().forward(req, std::move(wrapped), upstream);
 }
-}  // namespace
+} // namespace
 
 void GatewayController::registerGateway(
     const drogon::HttpRequestPtr& req,

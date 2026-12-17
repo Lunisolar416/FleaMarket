@@ -53,7 +53,6 @@ const char* AuthService::getLoginMessage(LoginResult result)
 RegisterResult AuthService::registerUser(const std::string& username, const std::string& email,
                                          const std::string& password, const std::string& nickname)
 {
-    std::cout << "AuthService RegisterAuth" << std::endl;
     // 1. 检查用户名和邮箱是否存在
     if (m_userRepository.usernameExists(username))
     {
