@@ -10,7 +10,7 @@ class AuthController : public drogon::HttpController<AuthController>
     typedef std::shared_ptr<AuthController> ptr;
 
   public:
-    AuthController() : m_userService(drogon::app().getDbClient()) {}
+    AuthController() : m_authService(drogon::app().getDbClient()) {}
     // static void registerRoutes();
     METHOD_LIST_BEGIN;
 
@@ -29,7 +29,7 @@ class AuthController : public drogon::HttpController<AuthController>
                       std::function<void(const drogon::HttpResponsePtr&)>&& callback);
 
   private:
-    AuthService m_userService;
+    AuthService m_authService;
 };
 
 #endif
