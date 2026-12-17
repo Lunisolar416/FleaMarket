@@ -2,8 +2,11 @@
 #include "../../util/JwtHandle.h"
 #include "../../util/hash.h"
 #include "../include/AuthPlugin.h"
+#include "TokenBlacklist.h"
 #include <cstdint>
+#include <exception>
 #include <json/value.h>
+#include <trantor/utils/Logger.h>
 
 const uint64_t INVENTORY_WIDTH = 20;
 const uint64_t INVENTORY_HEIGHT = 60;
@@ -122,4 +125,61 @@ LoginResult AuthService::loginUser(const std::string& username, const std::strin
     }
     token = JwtHandler::generateToken(userid);
     return LoginResult::Success;
+}
+
+void AuthService::logoutUser(const std::string& token, std::function<void(LogoutResult)>&& callback)
+{
+    JwtClaims claims;
+
+    // 1 验证jwt
+    try
+    {
+        claims = JwtHandler::verify(token);
+    }
+    catch (const std::exception& e)
+    {
+        LOG_WARN << "Invalid JWT in logout request: " << e.what();
+        callback(LogoutResult::InvalidToken);
+        return;
+    }
+
+    // 2. 获取 AuthPlugin
+    auto* plugin = drogon::app().getPlugin<AuthPlugin>();
+
+    if (!plugin)
+    {
+        LOG_ERROR << "AuthPlugin is unavailable";
+        callback(LogoutResult::RedisError);
+        return;
+    }
+
+    // 3. 获取 TokenBlackList
+
+    auto blacklist = plugin->getTokenBlacklist();
+    if (!blacklist)
+    {
+        LOG_ERROR << "TokenBlackList is unavailable";
+        callback(LogoutResult::RedisError);
+        return;
+    }
+    // 4. 将 token 添加到 Redis 的黑名单中
+
+    blacklist->revoke(claims.jti, claims.expiresAt,
+                      [callback = std::move(callback)](RevokeStatus status) mutable
+                      {
+                          switch (status)
+                          {
+                          case RevokeStatus::Success:
+                              callback(LogoutResult::Success);
+                              break;
+                          case RevokeStatus::InvalidJti:
+                          case RevokeStatus::InvalidExpiration:
+                              callback(LogoutResult::InvalidToken);
+                              break;
+
+                          case RevokeStatus::Error:
+                              callback(LogoutResult::RedisError);
+                              break;
+                          }
+                      });
 }
