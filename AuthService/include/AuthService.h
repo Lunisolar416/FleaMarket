@@ -23,6 +23,12 @@ enum class LoginResult
     DatabaseError
 };
 
+enum class LogoutResult
+{
+    Success,
+    InvalidToken,
+    RedisError
+};
 class AuthService
 {
   public:
@@ -36,6 +42,8 @@ class AuthService
     const char* getLoginMessage(LoginResult result);
     LoginResult loginUser(const std::string& username, const std::string& password,
                           std::string& token);
+
+    void logoutUser(const std::string& token, std::function<void(LogoutResult)>&& callback);
 
   private:
     AuthRepository m_userRepository;
