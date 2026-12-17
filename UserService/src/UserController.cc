@@ -9,12 +9,14 @@
 #include <iostream>
 #include <json/value.h>
 #include <optional>
+#include <trantor/utils/Logger.h>
 
 void UserController::handleGetUserInfo(
     const drogon::HttpRequestPtr& req,
     std::function<void(const drogon::HttpResponsePtr&)>&& callback)
 {
     // 1. 提取 Token
+    /*
     const auto tokenOpt = AuthUtils::extractToken(req);
 
     if (!tokenOpt.has_value())
@@ -28,13 +30,34 @@ void UserController::handleGetUserInfo(
         callback(response);
         return;
     }
-
+*/
     // 2. 验证 Token 并获取用户 ID
+
+    const auto userIdHeader = req->getHeader("X-User-Id");
+    LOG_INFO << "[UserService] X-User-Id: " << (userIdHeader.empty() ? "<EMPTY>" : userIdHeader);
+    if (userIdHeader.empty())
+    {
+        Json::Value json;
+        json["success"] = false;
+        json["message"] = "Missing internal user identity";
+
+        auto response = drogon::HttpResponse::newHttpJsonResponse(json);
+        response->setStatusCode(drogon::k401Unauthorized);
+        callback(response);
+        return;
+    }
+
     uint64_t userId{};
 
     try
     {
-        userId = JwtHandler::getUserId(tokenOpt.value());
+        // userId = JwtHandler::getUserId(tokenOpt.value());
+        userId = std::stoull(userIdHeader);
+        // LOG_DEBUG << "Extracted userId from header: " << userId;
+        if (userId == 0)
+        {
+            throw std::invalid_argument("Invalid user ID");
+        }
     }
     catch (const std::exception& e)
     {
@@ -42,7 +65,7 @@ void UserController::handleGetUserInfo(
 
         Json::Value json;
         json["success"] = false;
-        json["message"] = "Invalid or expired token";
+        json["message"] = "Invalid internal user identity";
 
         auto response = drogon::HttpResponse::newHttpJsonResponse(json);
         response->setStatusCode(drogon::k401Unauthorized);
@@ -114,6 +137,7 @@ void UserController::handleUpdateUserInfo(
     const drogon::HttpRequestPtr& req,
     std::function<void(const drogon::HttpResponsePtr&)>&& callback)
 {
+    /*
     // 1. 提取 Token
     const auto tokenOpt = AuthUtils::extractToken(req);
 
@@ -128,7 +152,22 @@ void UserController::handleUpdateUserInfo(
         callback(response);
         return;
     }
+*/
+    const auto userIdHeader = req->getHeader("X-User-Id");
+    LOG_INFO << "[UserService] X-User-Id: " << (userIdHeader.empty() ? "<EMPTY>" : userIdHeader);
+    if (userIdHeader.empty())
+    {
+        Json::Value json;
+        json["success"] = false;
+        json["message"] = "Missing internal user identity";
 
+        auto response = drogon::HttpResponse::newHttpJsonResponse(json);
+        response->setStatusCode(drogon::k401Unauthorized);
+        callback(response);
+        return;
+    }
+
+    uint64_t userId{};
     // 2. 检查 JSON
     const auto json = req->getJsonObject();
 
@@ -187,11 +226,16 @@ void UserController::handleUpdateUserInfo(
     }
 
     // 5. 验证 Token 并获取用户 ID
-    uint64_t userId{};
 
     try
     {
-        userId = JwtHandler::getUserId(tokenOpt.value());
+        // userId = JwtHandler::getUserId(tokenOpt.value());
+        userId = std::stoull(userIdHeader);
+        // LOG_DEBUG << "Extracted userId from header: " << userId;
+        if (userId == 0)
+        {
+            throw std::invalid_argument("Invalid user ID");
+        }
     }
     catch (const std::exception& e)
     {
@@ -199,7 +243,7 @@ void UserController::handleUpdateUserInfo(
 
         Json::Value responseJson;
         responseJson["success"] = false;
-        responseJson["message"] = "Invalid or expired token";
+        responseJson["message"] = "Invalid internal user identity";
 
         auto response = drogon::HttpResponse::newHttpJsonResponse(responseJson);
         response->setStatusCode(drogon::k401Unauthorized);
@@ -285,6 +329,7 @@ void UserController::handleChangeUserPassword(
     const drogon::HttpRequestPtr& req,
     std::function<void(const drogon::HttpResponsePtr&)>&& callback)
 {
+    /*
     // 1. 提取 Token
     const auto tokenOpt = AuthUtils::extractToken(req);
 
@@ -299,7 +344,22 @@ void UserController::handleChangeUserPassword(
         callback(res);
         return;
     }
+*/
+    const auto userIdHeader = req->getHeader("X-User-Id");
+    LOG_INFO << "[UserService] X-User-Id: " << (userIdHeader.empty() ? "<EMPTY>" : userIdHeader);
+    if (userIdHeader.empty())
+    {
+        Json::Value json;
+        json["success"] = false;
+        json["message"] = "Missing internal user identity";
 
+        auto response = drogon::HttpResponse::newHttpJsonResponse(json);
+        response->setStatusCode(drogon::k401Unauthorized);
+        callback(response);
+        return;
+    }
+
+    uint64_t userId{};
     // 2. 解析 JSON
     const auto json = req->getJsonObject();
 
@@ -329,7 +389,7 @@ void UserController::handleChangeUserPassword(
         return;
     }
 
-    const std::string& token = tokenOpt.value();
+    // const std::string& token = tokenOpt.value();
     const std::string currentPassword = (*json)["currentPassword"].asString();
     const std::string newPassword = (*json)["newPassword"].asString();
 
@@ -350,11 +410,14 @@ void UserController::handleChangeUserPassword(
     }
 
     // 5. 验证 Token 并获取用户 ID
-    uint64_t userId;
-
     try
     {
-        userId = JwtHandler::getUserId(token);
+        userId = std::stoull(userIdHeader);
+        // LOG_DEBUG << "Extracted userId from header: " << userId;
+        if (userId == 0)
+        {
+            throw std::invalid_argument("Invalid user ID");
+        }
     }
     catch (const std::exception& e)
     {
